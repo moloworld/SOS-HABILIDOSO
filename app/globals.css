@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 15;
+  --background-end-rgb: 26, 26, 46;
+}
+
+@layer base {
+  :root {
+    --background: 225 39% 7%;
+    --foreground: 0 0% 98%;
+    --card: 225 39% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 225 39% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 225 39% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 225 39% 18%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 210 100% 50%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 39% 18%;
+    --input: 225 39% 18%;
+    --ring: 142 76% 36%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-gradient-to-br from-cyber-dark to-cyber-gray text-foreground font-poppins;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .neon-border {
+    @apply border border-neon-green/30 shadow-neon-green;
+  }
+  
+  .cyber-button {
+    @apply bg-gradient-to-r from-neon-green/20 to-neon-blue/20 
+           hover:from-neon-green/40 hover:to-neon-blue/40 
+           border border-neon-green/50 rounded-xl
+           transition-all duration-300 ease-out
+           hover:shadow-neon-green hover:scale-105;
+  }
+  
+  .football-card {
+    @apply glass-card hover:border-neon-green/50 
+           transition-all duration-300 ease-out
+           hover:shadow-neon-green hover:scale-[1.02];
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
