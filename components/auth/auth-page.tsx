@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import logo from '../../app/assets/logo.png'; // Importar el logo directamente
 import { useAuth } from '@/components/providers/providers';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Zap, Users, Trophy, Star } from 'lucide-react';
@@ -64,7 +65,15 @@ export function AuthPage() {
         {/* Left Side - Hero */}
         <div className="space-y-8">
           <div className="space-y-4">
-            <div className="flex items-center justify-center p-2 bg-gray-700 border-2 border-red-500 rounded-lg"> {/* Añadido fondo y borde para visibilidad */}
+            {/* Contenedor para el logo y el título, centrado */}
+            <div className="flex flex-col items-center justify-center mb-4">
+              <img 
+                src={logo.src}
+                alt="SOS-HABILIDOSO Logo" 
+                width={150} 
+                height={150} 
+                className="mb-4" 
+              />
               <h1 className="text-5xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1>
             </div>
             
