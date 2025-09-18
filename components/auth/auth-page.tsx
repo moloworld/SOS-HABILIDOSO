@@ -70,11 +70,11 @@ export function AuthPage() {
               <img 
                 src={logo.src}
                 alt="SOS-HABILIDOSO Logo" 
-                width={150} 
-                height={150} 
+                width={200} // Aumentado el tamaño del logo
+                height={200} // Aumentado el tamaño del logo
                 className="mb-4" 
               />
-              <h1 className="text-5xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1>
+              <h1 className="text-6xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1> {/* Aumentado el tamaño del texto */}
             </div>
             
             <p className="text-xl text-gray-300 leading-relaxed">
