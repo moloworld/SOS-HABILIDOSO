@@ -11,6 +11,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         'poppins': ['Poppins', 'sans-serif'],
+        'hastro': ['Hastro', 'sans-serif'], // Añadiendo la fuente Hastro
       },
       colors: {
         // Futuristic color palette

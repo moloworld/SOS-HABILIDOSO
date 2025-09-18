@@ -41,8 +41,8 @@ export function Sidebar() {
               <span className="text-white font-bold text-lg">S</span>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-neon-green">SOS</h1>
-              <p className="text-xs text-gray-400">HABILIDOSO</p>
+              <h1 className="text-xl font-bold text-neon-green font-hastro">SOS</h1>
+              <p className="text-xs text-gray-400 font-hastro">HABILIDOSO</p>
             </div>
           </Link>
         </div>
