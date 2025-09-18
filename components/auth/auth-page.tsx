@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image'; // Importar Image directamente
+// import Image from 'next/image'; // Comentado temporalmente para depuración
 import logo from '../../app/assets/logo.png'; // Importar el logo directamente
 import { useAuth } from '@/components/providers/providers';
 import { CyberButton } from '@/components/ui/cyber-button';
@@ -22,6 +22,13 @@ export function AuthPage() {
 
   const { login, register, user } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    console.log('Logo importado:', logo); // Para depuración: verifica si el logo se importa
+    if (!user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   // Redirect if already logged in
   if (user) {
@@ -60,15 +67,14 @@ export function AuthPage() {
         {/* Left Side - Hero */}
         <div className="space-y-8">
           <div className="space-y-4">
-            <div className="flex items-center space-x-4">
-              {/* Usamos el componente Image de Next.js para el logo completo */}
-              <Image 
-                src={logo} 
+            <div className="flex items-center space-x-4 p-2 bg-gray-700 border-2 border-red-500 rounded-lg"> {/* Añadido fondo y borde para visibilidad */}
+              {/* Usando una etiqueta img estándar para depuración */}
+              <img 
+                src={logo.src} // Accede a la propiedad src del módulo importado
                 alt="SOS-HABILIDOSO Logo" 
                 width={300} 
                 height={75} 
                 className="mr-4" 
-                priority // Carga prioritaria para el logo
               />
             </div>
             
