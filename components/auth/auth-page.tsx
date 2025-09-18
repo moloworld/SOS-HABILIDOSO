@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-// import Image from 'next/image'; // Comentado temporalmente para depuración
-import logo from '../../app/assets/logo.png'; // Importar el logo directamente
 import { useAuth } from '@/components/providers/providers';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Zap, Users, Trophy, Star } from 'lucide-react';
@@ -24,7 +22,6 @@ export function AuthPage() {
   const router = useRouter();
 
   useEffect(() => {
-    console.log('Logo importado:', logo); // Para depuración: verifica si el logo se importa
     if (!user) {
       router.push('/');
     }
@@ -67,15 +64,8 @@ export function AuthPage() {
         {/* Left Side - Hero */}
         <div className="space-y-8">
           <div className="space-y-4">
-            <div className="flex items-center space-x-4 p-2 bg-gray-700 border-2 border-red-500 rounded-lg"> {/* Añadido fondo y borde para visibilidad */}
-              {/* Usando una etiqueta img estándar para depuración */}
-              <img 
-                src={logo.src} // Accede a la propiedad src del módulo importado
-                alt="SOS-HABILIDOSO Logo" 
-                width={300} 
-                height={75} 
-                className="mr-4" 
-              />
+            <div className="flex items-center justify-center p-2 bg-gray-700 border-2 border-red-500 rounded-lg"> {/* Añadido fondo y borde para visibilidad */}
+              <h1 className="text-5xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1>
             </div>
             
             <p className="text-xl text-gray-300 leading-relaxed">
