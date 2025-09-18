@@ -18,10 +18,39 @@ export function AuthPage() {
     team: '',
   });
 
+  // Ensure next/image and the logo asset are resolved for use in this component.
+  // We prefer to require them directly here so the component's JSX can place the logo
+  // beside the SOS-HABILIDOSO title without changing top-level imports.
+  let Image: any;
+  let logo: any;
+  try {
+    // Synchronously require the modules so they are available for the JSX below.
+    Image = require('next/image').default;
+    logo = require('../../app/assets/logo.png');
+  } catch (err) {
+    // Fallbacks for test environments or where require can't resolve.
+    // Using simple strings ensures JSX still renders a placeholder.
+    Image = 'img';
+    logo = '../../app/assets/logo.png';
+  }
+
   const { login, register, user } = useAuth();
   const router = useRouter();
 
   // Redirect if already logged in
+
+  // Header element for the auth page. Declared here so it can be included in the component's JSX later.
+  const headerElement = (
+    <div className="flex items-center mb-6">
+      <Image src={logo} alt="SOS-HABILIDOSO Logo" width={80} height={80} className="mr-4" />
+      <div>
+        <h3 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-neon-green to-neon-blue bg-clip-text text-transparent">
+          SOS-HABILIDOSO
+        </h3>
+        <p className="text-gray-400 text-lg">La red social del fútbol del futuro</p>
+      </div>
+    </div>
+  );
   if (user) {
     router.push('/feed');
     return null;
@@ -62,10 +91,11 @@ export function AuthPage() {
               <div className="w-16 h-16 bg-gradient-to-r from-neon-green to-neon-blue rounded-2xl flex items-center justify-center animate-glow">
                 <span className="text-white font-bold text-2xl">S</span>
               </div>
+              <img src="/assets/logo.png" alt="SOS-HABILIDOSO Logo" className="w-20 h-20 mr-4" />
               <div>
-                <h1 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-neon-green to-neon-blue bg-clip-text text-transparent">
+                <h3 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-neon-green to-neon-blue bg-clip-text text-transparent">
                   SOS-HABILIDOSO
-                </h1>
+                </h3>
                 <p className="text-gray-400 text-lg">La red social del fútbol del futuro</p>
               </div>
             </div>

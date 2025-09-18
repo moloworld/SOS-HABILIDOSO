@@ -9,7 +9,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'SOS-HABILIDOSO | Red Social de Fútbol',
+  title: 'HABILIDO-SOS | Red Social de Fútbol',
   description: 'La red social futurista para amantes del fútbol. Conecta, comparte y celebra tu pasión por el deporte rey.',
   keywords: 'fútbol, red social, deportes, habilidades, goles, highlights',
 };
