@@ -1,4 +1,4 @@
-import { ImageResponse } from '@vercel/og'; // Cambiado de 'next/og' a '@vercel/og'
+import { ImageResponse } from 'next/og';
 import logo from './assets/logo.png';
 
 export const runtime = 'edge';
