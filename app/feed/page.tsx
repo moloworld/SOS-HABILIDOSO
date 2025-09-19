@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/providers/providers';
 import { Sidebar } from '@/components/navigation/sidebar';
@@ -9,6 +9,8 @@ import { PostCard } from '@/components/ui/post-card';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Plus, TrendingUp } from 'lucide-react';
 import { Post } from '@/types/user';
+import { NewPostDialog } from '@/components/ui/new-post-dialog'; // Importar el nuevo componente
+import { Toaster } from 'sonner'; // Importar Toaster para notificaciones
 
 // Mock data for posts
 const mockPosts: Post[] = [
@@ -134,6 +136,8 @@ const mockPosts: Post[] = [
 export default function FeedPage() {
   const { user } = useAuth();
   const router = useRouter();
+  const [isNewPostDialogOpen, setIsNewPostDialogOpen] = useState(false);
+  const [posts, setPosts] = useState<Post[]>(mockPosts); // Usar estado para las publicaciones
 
   useEffect(() => {
     if (!user) {
@@ -142,6 +146,10 @@ export default function FeedPage() {
   }, [user, router]);
 
   if (!user) return null;
+
+  const handlePostCreated = (newPost: Post) => {
+    setPosts(prevPosts => [newPost, ...prevPosts]); // Añadir la nueva publicación al inicio
+  };
 
   return (
     <div className="min-h-screen">
@@ -159,7 +167,10 @@ export default function FeedPage() {
                 </h1>
                 <p className="text-gray-400">Descubre las últimas novedades de tu comunidad futbolística</p>
               </div>
-              <CyberButton className="flex items-center space-x-2">
+              <CyberButton 
+                className="flex items-center space-x-2"
+                onClick={() => setIsNewPostDialogOpen(true)} // Abre el diálogo
+              >
                 <Plus size={18} />
                 <span>Nueva Publicación</span>
               </CyberButton>
@@ -184,7 +195,7 @@ export default function FeedPage() {
 
           {/* Posts Feed */}
           <div className="space-y-6">
-            {mockPosts.map((post) => (
+            {posts.map((post) => ( // Renderizar las publicaciones del estado
               <PostCard key={post.id} post={post} />
             ))}
           </div>
@@ -199,6 +210,12 @@ export default function FeedPage() {
       </main>
 
       <MobileNav />
+      <NewPostDialog 
+        isOpen={isNewPostDialogOpen} 
+        onClose={() => setIsNewPostDialogOpen(false)} 
+        onPostCreated={handlePostCreated}
+      />
+      <Toaster richColors /> {/* Añadir el Toaster para las notificaciones */}
     </div>
   );
 }

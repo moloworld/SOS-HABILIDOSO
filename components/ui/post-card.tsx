@@ -5,6 +5,7 @@ import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal } from 'lucide
 import { Post } from '@/types/user';
 import { ReactionButton } from './reaction-button';
 import { CyberButton } from './cyber-button';
+import { SharePostDialog } from './share-post-dialog'; // Importar el nuevo componente
 
 interface PostCardProps {
   post: Post;
@@ -19,6 +20,7 @@ export function PostCard({ post }: PostCardProps) {
     golazos: post.golazos,
   });
   const [userReaction, setUserReaction] = useState<string | null>(null);
+  const [isShareDialogOpen, setIsShareDialogOpen] = useState(false); // Estado para el diálogo de compartir
 
   const handleReaction = (type: 'like' | 'celebration' | 'golazo') => {
     if (userReaction === type) {
@@ -55,6 +57,12 @@ export function PostCard({ post }: PostCardProps) {
       // Add comment logic here
       setNewComment('');
     }
+  };
+
+  const handleShare = () => {
+    // For now, we'll just open the share dialog.
+    // In a real app, you might generate a unique URL for the post.
+    setIsShareDialogOpen(true);
   };
 
   const formatTimeAgo = (dateString: string) => {
@@ -203,7 +211,10 @@ export function PostCard({ post }: PostCardProps) {
             <span className="text-sm">{post.comments.length}</span>
           </button>
           
-          <button className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300">
+          <button 
+            onClick={handleShare} // Llama a la función handleShare
+            className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+          >
             <Share size={18} />
             <span className="text-sm">Compartir</span>
           </button>
@@ -266,6 +277,12 @@ export function PostCard({ post }: PostCardProps) {
           </div>
         </div>
       )}
+
+      <SharePostDialog 
+        isOpen={isShareDialogOpen} 
+        onClose={() => setIsShareDialogOpen(false)} 
+        postUrl={`${window.location.origin}/feed/${post.id}`} // URL de ejemplo para la publicación
+      />
     </div>
   );
 }
