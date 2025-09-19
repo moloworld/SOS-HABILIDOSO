@@ -8,6 +8,7 @@ import { User } from '@/types/user';
 import { useAuth } from '@/components/providers/providers';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { useRouter } from 'next/navigation'; // Importar useRouter
 
 interface UserProfileDialogProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ interface UserProfileDialogProps {
 
 export function UserProfileDialog({ isOpen, onClose, profileUser }: UserProfileDialogProps) {
   const { user: currentUser, toggleFriendStatus } = useAuth();
+  const router = useRouter(); // Inicializar useRouter
   const [friendStatus, setFriendStatus] = useState<'none' | 'pending' | 'friends'>('none');
 
   useEffect(() => {
@@ -50,6 +52,11 @@ export function UserProfileDialog({ isOpen, onClose, profileUser }: UserProfileD
     } else if (friendStatus === 'friends') {
       setFriendStatus('none'); // Simulate friend removed
     }
+  };
+
+  const handleViewFullProfile = () => {
+    onClose(); // Close the dialog
+    router.push(`/users/${profileUser.id}`); // Navigate to the full profile page
   };
 
   if (!profileUser) return null;
@@ -133,6 +140,10 @@ export function UserProfileDialog({ isOpen, onClose, profileUser }: UserProfileD
 
             <div className="flex justify-center mt-6 space-x-4">
               {getFriendButton()}
+              <CyberButton variant="outline" onClick={handleViewFullProfile}>
+                <UserIcon size={16} className="mr-2" />
+                <span>Ver Perfil Completo</span>
+              </CyberButton>
             </div>
 
             <div className="grid grid-cols-3 gap-4 text-center mt-8 border-t border-white/10 pt-6">

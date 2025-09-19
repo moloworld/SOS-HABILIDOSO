@@ -429,15 +429,28 @@ export default function FriendsPage() {
               <div className="grid lg:grid-cols-2 gap-4">
                 {connections.filter(c => c.status === 'suggested').slice(0, 4).map((connection) => (
                   <div key={connection.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
-                    <img
-                      src={connection.user.avatar}
-                      alt={connection.user.displayName}
-                      className="w-12 h-12 rounded-full ring-2 ring-neon-green/30"
-                    />
+                    <button 
+                      onClick={() => handleOpenUserProfile(connection.user)}
+                      className="group"
+                    >
+                      <img
+                        src={connection.user.avatar}
+                        alt={connection.user.displayName}
+                        className="w-12 h-12 rounded-full ring-2 ring-neon-green/30 group-hover:ring-neon-blue transition-all duration-300"
+                      />
+                    </button>
                     <div className="flex-1">
-                      <h4 className="font-medium text-white">{connection.user.displayName}</h4>
-                      <p className="text-sm text-gray-400">@{connection.user.username}</p>
-                      <div className="flex items-center space-x-2 text-xs">
+                      <button 
+                        onClick={() => handleOpenUserProfile(connection.user)}
+                        className="block text-left"
+                      >
+                        <h4 className="font-medium text-white group-hover:text-neon-green transition-colors">{connection.user.displayName}</h4>
+                        <p className="text-sm text-gray-400 group-hover:text-white transition-colors">@{connection.user.username}</p>
+                        {connection.user.position && (
+                          <p className="text-xs text-neon-green">{connection.user.position}</p>
+                        )}
+                      </button>
+                      <div className="flex items-center space-x-2 text-xs mt-1">
                         <span className={getCompatibilityColor(connection.compatibility)}>
                           {connection.compatibility}% compatibilidad
                         </span>
@@ -445,12 +458,21 @@ export default function FriendsPage() {
                         <span className="text-gray-500">{connection.mutualFriends} amigos en común</span>
                       </div>
                     </div>
-                    <CyberButton 
-                      size="sm" 
-                      onClick={() => handleConnect(connection.id, 'none')}
-                    >
-                      Conectar
-                    </CyberButton>
+                    <div className="flex flex-col space-y-2">
+                      <CyberButton 
+                        size="sm" 
+                        onClick={() => handleConnect(connection.id, 'none')}
+                      >
+                        Conectar
+                      </CyberButton>
+                      <CyberButton 
+                        size="sm" 
+                        variant="ghost"
+                        onClick={() => handleOpenUserProfile(connection.user)}
+                      >
+                        Ver Perfil
+                      </CyberButton>
+                    </div>
                   </div>
                 ))}
               </div>
