@@ -6,6 +6,7 @@ import { Post } from '@/types/user';
 import { ReactionButton } from './reaction-button';
 import { CyberButton } from './cyber-button';
 import { SharePostDialog } from './share-post-dialog'; // Importar el nuevo componente
+import { PostDetailDialog } from './post-detail-dialog'; // Importar el nuevo componente
 
 interface PostCardProps {
   post: Post;
@@ -21,8 +22,12 @@ export function PostCard({ post }: PostCardProps) {
   });
   const [userReaction, setUserReaction] = useState<string | null>(null);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false); // Estado para el diálogo de compartir
+  const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false); // Estado para el diálogo de detalles
 
   const handleReaction = (type: 'like' | 'celebration' | 'golazo') => {
+    // Prevent opening detail dialog when reacting
+    // This logic should ideally be handled by a global state or a more robust reaction system
+    // For now, we'll just update the local state.
     if (userReaction === type) {
       // Remove reaction
       setReactions(prev => ({
@@ -59,10 +64,18 @@ export function PostCard({ post }: PostCardProps) {
     }
   };
 
-  const handleShare = () => {
-    // For now, we'll just open the share dialog.
-    // In a real app, you might generate a unique URL for the post.
+  const handleShare = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent opening detail dialog
     setIsShareDialogOpen(true);
+  };
+
+  const handleOpenDetailDialog = (e: React.MouseEvent) => {
+    // Only open detail dialog if click is not on an interactive element
+    const target = e.target as HTMLElement;
+    const isInteractive = target.closest('button') || target.closest('a') || target.closest('input') || target.closest('textarea');
+    if (!isInteractive) {
+      setIsDetailDialogOpen(true);
+    }
   };
 
   const formatTimeAgo = (dateString: string) => {
@@ -76,213 +89,226 @@ export function PostCard({ post }: PostCardProps) {
   };
 
   return (
-    <div className="football-card p-6 space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <img
-            src={post.user.avatar}
-            alt={post.user.displayName}
-            className="w-12 h-12 rounded-full ring-2 ring-neon-green/50"
-          />
-          <div>
-            <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-white">{post.user.displayName}</h3>
-              <span className="text-gray-400 text-sm">@{post.user.username}</span>
-              {post.type === 'highlight' && (
-                <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
-                  <Trophy className="text-yellow-400" size={12} />
-                  <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
-                </div>
-              )}
-            </div>
-            <div className="flex items-center space-x-2 text-sm text-gray-400">
-              {post.user.position && (
-                <>
-                  <span>{post.user.position}</span>
-                  <span>•</span>
-                </>
-              )}
-              {post.user.team && (
-                <>
-                  <span>{post.user.team}</span>
-                  <span>•</span>
-                </>
-              )}
-              <span>{formatTimeAgo(post.createdAt)}</span>
-            </div>
-          </div>
-        </div>
-        
-        <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-          <MoreHorizontal className="text-gray-400" size={20} />
-        </button>
-      </div>
-
-      {/* Content */}
-      <div className="space-y-3">
-        <p className="text-white leading-relaxed">{post.content}</p>
-        
-        {/* Images */}
-        {post.images && post.images.length > 0 && (
-          <div className={`grid gap-2 rounded-xl overflow-hidden ${
-            post.images.length === 1 ? 'grid-cols-1' : 
-            post.images.length === 2 ? 'grid-cols-2' : 
-            'grid-cols-2'
-          }`}>
-            {post.images.map((image, index) => (
-              <div 
-                key={index} 
-                className={`relative overflow-hidden ${
-                  post.images!.length === 3 && index === 0 ? 'col-span-2' : ''
-                }`}
-              >
-                <img
-                  src={image}
-                  alt={`Post image ${index + 1}`}
-                  className="w-full h-64 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
-                />
-                {post.type === 'highlight' && index === 0 && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-                    <div className="flex items-center space-x-2 text-white">
-                      <Zap className="text-yellow-400" size={20} />
-                      <span className="font-medium">Momento Destacado</span>
-                    </div>
+    <>
+      <div 
+        className="football-card p-6 space-y-4 cursor-pointer"
+        onClick={handleOpenDetailDialog}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <img
+              src={post.user.avatar}
+              alt={post.user.displayName}
+              className="w-12 h-12 rounded-full ring-2 ring-neon-green/50"
+            />
+            <div>
+              <div className="flex items-center space-x-2">
+                <h3 className="font-semibold text-white">{post.user.displayName}</h3>
+                <span className="text-gray-400 text-sm">@{post.user.username}</span>
+                {post.type === 'highlight' && (
+                  <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
+                    <Trophy className="text-yellow-400" size={12} />
+                    <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
                   </div>
                 )}
               </div>
-            ))}
-          </div>
-        )}
-
-        {/* Video */}
-        {post.video && (
-          <div className="relative rounded-xl overflow-hidden">
-            <video
-              src={post.video}
-              controls
-              className="w-full h-64 object-cover"
-              poster="https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=800"
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Reactions */}
-      <div className="flex items-center justify-between pt-2 border-t border-white/10">
-        <div className="flex items-center space-x-1">
-          <ReactionButton
-            icon={Heart}
-            count={reactions.likes}
-            color="text-red-400"
-            hoverColor="hover:text-red-300"
-            active={userReaction === 'like'}
-            onClick={() => handleReaction('like')}
-            label="Me gusta"
-          />
-          
-          <ReactionButton
-            icon={Trophy}
-            count={reactions.celebrations}
-            color="text-yellow-400"
-            hoverColor="hover:text-yellow-300"
-            active={userReaction === 'celebration'}
-            onClick={() => handleReaction('celebration')}
-            label="Celebración"
-          />
-          
-          <ReactionButton
-            icon={Zap}
-            count={reactions.golazos}
-            color="text-neon-green"
-            hoverColor="hover:text-neon-green/80"
-            active={userReaction === 'golazo'}
-            onClick={() => handleReaction('golazo')}
-            label="¡Golazo!"
-          />
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={() => setShowComments(!showComments)}
-            className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-          >
-            <MessageCircle size={18} />
-            <span className="text-sm">{post.comments.length}</span>
-          </button>
-          
-          <button 
-            onClick={handleShare} // Llama a la función handleShare
-            className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-          >
-            <Share size={18} />
-            <span className="text-sm">Compartir</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Comments Section */}
-      {showComments && (
-        <div className="space-y-4 pt-4 border-t border-white/10">
-          {/* Add Comment */}
-          <div className="flex space-x-3">
-            <img
-              src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
-              alt="Your avatar"
-              className="w-8 h-8 rounded-full ring-2 ring-neon-green/30"
-            />
-            <div className="flex-1 flex space-x-2">
-              <input
-                type="text"
-                value={newComment}
-                onChange={(e) => setNewComment(e.target.value)}
-                placeholder="Escribe un comentario..."
-                className="flex-1 px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
-                onKeyPress={(e) => e.key === 'Enter' && handleComment()}
-              />
-              <CyberButton size="sm" onClick={handleComment} disabled={!newComment.trim()}>
-                Enviar
-              </CyberButton>
+              <div className="flex items-center space-x-2 text-sm text-gray-400">
+                {post.user.position && (
+                  <>
+                    <span>{post.user.position}</span>
+                    <span>•</span>
+                  </>
+                )}
+                {post.user.team && (
+                  <>
+                    <span>{post.user.team}</span>
+                    <span>•</span>
+                  </>
+                )}
+                <span>{formatTimeAgo(post.createdAt)}</span>
+              </div>
             </div>
           </div>
+          
+          <button className="p-2 hover:bg-white/10 rounded-lg transition-colors" onClick={(e) => e.stopPropagation()}>
+            <MoreHorizontal className="text-gray-400" size={20} />
+          </button>
+        </div>
 
-          {/* Comments List */}
-          <div className="space-y-3">
-            {post.comments.map((comment) => (
-              <div key={comment.id} className="flex space-x-3">
-                <img
-                  src={comment.user.avatar}
-                  alt={comment.user.displayName}
-                  className="w-8 h-8 rounded-full ring-2 ring-neon-green/30"
-                />
-                <div className="flex-1">
-                  <div className="bg-white/5 rounded-lg p-3">
-                    <div className="flex items-center space-x-2 mb-1">
-                      <span className="font-medium text-white text-sm">{comment.user.displayName}</span>
-                      <span className="text-gray-400 text-xs">@{comment.user.username}</span>
+        {/* Content */}
+        <div className="space-y-3">
+          <p className="text-white leading-relaxed line-clamp-3">{post.content}</p>
+          
+          {/* Images */}
+          {post.images && post.images.length > 0 && (
+            <div className={`grid gap-2 rounded-xl overflow-hidden ${
+              post.images.length === 1 ? 'grid-cols-1' : 
+              post.images.length === 2 ? 'grid-cols-2' : 
+              'grid-cols-2'
+            }`}>
+              {post.images.map((image, index) => (
+                <div 
+                  key={index} 
+                  className={`relative overflow-hidden ${
+                    post.images!.length === 3 && index === 0 ? 'col-span-2' : ''
+                  }`}
+                >
+                  <img
+                    src={image}
+                    alt={`Post image ${index + 1}`}
+                    className="w-full h-64 object-cover"
+                  />
+                  {post.type === 'highlight' && index === 0 && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
+                      <div className="flex items-center space-x-2 text-white">
+                        <Zap className="text-yellow-400" size={20} />
+                        <span className="font-medium">Momento Destacado</span>
+                      </div>
                     </div>
-                    <p className="text-gray-300 text-sm">{comment.content}</p>
-                  </div>
-                  <div className="flex items-center space-x-4 mt-2 text-xs text-gray-400">
-                    <span>{formatTimeAgo(comment.createdAt)}</span>
-                    <button className="hover:text-white transition-colors">Responder</button>
-                    <button className="flex items-center space-x-1 hover:text-red-400 transition-colors">
-                      <Heart size={12} />
-                      <span>{comment.likes}</span>
-                    </button>
-                  </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
+
+          {/* Video */}
+          {post.video && (
+            <div className="relative rounded-xl overflow-hidden">
+              <video
+                src={post.video}
+                controls
+                className="w-full h-64 object-cover"
+                poster="https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=800"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Reactions */}
+        <div className="flex items-center justify-between pt-2 border-t border-white/10">
+          <div className="flex items-center space-x-1">
+            <ReactionButton
+              icon={Heart}
+              count={reactions.likes}
+              color="text-red-400"
+              hoverColor="hover:text-red-300"
+              active={userReaction === 'like'}
+              onClick={(e) => { e.stopPropagation(); handleReaction('like'); }}
+              label="Me gusta"
+            />
+            
+            <ReactionButton
+              icon={Trophy}
+              count={reactions.celebrations}
+              color="text-yellow-400"
+              hoverColor="hover:text-yellow-300"
+              active={userReaction === 'celebration'}
+              onClick={(e) => { e.stopPropagation(); handleReaction('celebration'); }}
+              label="Celebración"
+            />
+            
+            <ReactionButton
+              icon={Zap}
+              count={reactions.golazos}
+              color="text-neon-green"
+              hoverColor="hover:text-neon-green/80"
+              active={userReaction === 'golazo'}
+              onClick={(e) => { e.stopPropagation(); handleReaction('golazo'); }}
+              label="¡Golazo!"
+            />
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={(e) => { e.stopPropagation(); setShowComments(!showComments); }}
+              className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+            >
+              <MessageCircle size={18} />
+              <span className="text-sm">{post.comments.length}</span>
+            </button>
+            
+            <button 
+              onClick={handleShare}
+              className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+            >
+              <Share size={18} />
+              <span className="text-sm">Compartir</span>
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Comments Section (collapsed in PostCard, full in PostDetailDialog) */}
+        {showComments && (
+          <div className="space-y-4 pt-4 border-t border-white/10">
+            {/* Add Comment */}
+            <div className="flex space-x-3">
+              <img
+                src={currentUser?.avatar || 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400'}
+                alt={currentUser?.displayName || 'Tu avatar'}
+                className="w-8 h-8 rounded-full ring-2 ring-neon-green/30"
+              />
+              <div className="flex-1 flex space-x-2">
+                <input
+                  type="text"
+                  value={newComment}
+                  onChange={(e) => setNewComment(e.target.value)}
+                  placeholder="Escribe un comentario..."
+                  className="flex-1 px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
+                  onKeyPress={(e) => e.key === 'Enter' && handleComment()}
+                />
+                <CyberButton size="sm" onClick={handleComment} disabled={!newComment.trim()}>
+                  Enviar
+                </CyberButton>
+              </div>
+            </div>
+
+            {/* Comments List */}
+            <div className="space-y-3">
+              {post.comments.map((comment) => (
+                <div key={comment.id} className="flex space-x-3">
+                  <img
+                    src={comment.user.avatar}
+                    alt={comment.user.displayName}
+                    className="w-8 h-8 rounded-full ring-2 ring-neon-green/30"
+                  />
+                  <div className="flex-1">
+                    <div className="bg-white/5 rounded-lg p-3">
+                      <div className="flex items-center space-x-2 mb-1">
+                        <span className="font-medium text-white text-sm">{comment.user.displayName}</span>
+                        <span className="text-gray-400 text-xs">@{comment.user.username}</span>
+                      </div>
+                      <p className="text-gray-300 text-sm">{comment.content}</p>
+                    </div>
+                    <div className="flex items-center space-x-4 mt-2 text-xs text-gray-400">
+                      <span>{formatTimeAgo(comment.createdAt)}</span>
+                      <button className="hover:text-white transition-colors">Responder</button>
+                      <button className="flex items-center space-x-1 hover:text-red-400 transition-colors">
+                        <Heart size={12} />
+                        <span>{comment.likes}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       <SharePostDialog 
         isOpen={isShareDialogOpen} 
         onClose={() => setIsShareDialogOpen(false)} 
-        postUrl={`${window.location.origin}/feed/${post.id}`} // URL de ejemplo para la publicación
+        postUrl={`${window.location.origin}/feed/${post.id}`}
       />
-    </div>
+
+      {isDetailDialogOpen && (
+        <PostDetailDialog
+          isOpen={isDetailDialogOpen}
+          onClose={() => setIsDetailDialogOpen(false)}
+          post={post}
+        />
+      )}
+    </>
   );
 }
