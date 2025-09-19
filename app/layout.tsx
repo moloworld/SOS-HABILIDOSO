@@ -1,12 +1,15 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
-import { Providers } from '@/components/providers/providers';
+// Poppins ya no se importa aquí, se mueve a RootLayoutClient
+// import { Poppins } from 'next/font/google';
+// Providers ya no se importa aquí, se mueve a RootLayoutClient
+// import { Providers } from '@/components/providers/providers';
+import { RootLayoutClient } from './RootLayoutClient'; // Importar el componente de cliente
 
-const poppins = Poppins({ 
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-});
+// const poppins = Poppins({
+//   subsets: ['latin'],
+//   weight: ['300', '400', '500', '600', '700'],
+// });
 
 export const metadata: Metadata = {
   title: 'HABILIDO-SOS | Red Social de Fútbol',
@@ -21,13 +24,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="dark">
-      <body className={poppins.className}>
-        <Providers>
-          <div className="min-h-screen bg-gradient-to-br from-cyber-dark via-cyber-gray to-cyber-light">
-            {children}
-          </div>
-        </Providers>
-      </body>
+      <RootLayoutClient>
+        {children}
+      </RootLayoutClient>
     </html>
   );
 }
