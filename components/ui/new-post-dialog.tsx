@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { CyberButton } from '@/components/ui/cyber-button';
-import { Image as ImageIcon, Video, MessageSquare, Lightbulb, Plus } from 'lucide-react';
+import { Image as ImageIcon, Video, MessageSquare, Lightbulb, Plus, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/components/providers/providers';
 import { toast } from 'sonner';
@@ -23,6 +23,7 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [videoUrl, setVideoUrl] = useState('');
   const [postType, setPostType] = useState<'text' | 'image' | 'video' | 'highlight'>('text');
+  const [category, setCategory] = useState<Post['category']>('football'); // Nuevo estado para la categoría
   const [isLoading, setIsLoading] = useState(false);
 
   const handleAddImageUrl = () => {
@@ -60,6 +61,7 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
         images: imageUrls.filter(url => url.trim()),
         video: videoUrl.trim() || undefined,
         type: postType,
+        category: category, // Asignar la categoría seleccionada
         likes: 0,
         celebrations: 0,
         golazos: 0,
@@ -75,6 +77,7 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
       setImageUrls([]);
       setVideoUrl('');
       setPostType('text');
+      setCategory('football'); // Resetear categoría
       onClose();
     } catch (error) {
       console.error('Error creating post:', error);
@@ -83,6 +86,16 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
       setIsLoading(false);
     }
   };
+
+  const categories = [
+    { value: 'football', label: 'Fútbol', icon: Football },
+    { value: 'general_sport', label: 'Deporte General', icon: HeartHandshake },
+    { value: 'culture', label: 'Cultura', icon: BookOpen },
+    { value: 'music', label: 'Música', icon: Music },
+    { value: 'dance', label: 'Baile', icon: Palette },
+    { value: 'education', label: 'Educación', icon: GraduationCap },
+    { value: 'other', label: 'Otro', icon: Plus },
+  ];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -140,6 +153,28 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
               <Lightbulb size={16} />
               <span>Highlight</span>
             </button>
+          </div>
+
+          {/* Category Selection */}
+          <div>
+            <label htmlFor="category" className="block text-sm font-medium text-gray-300 mb-2">
+              Categoría
+            </label>
+            <div className="relative">
+              <select
+                id="category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as Post['category'])}
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-neon-green/50 appearance-none pr-10"
+              >
+                {categories.map((cat) => (
+                  <option key={cat.value} value={cat.value}>
+                    {cat.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" size={20} />
+            </div>
           </div>
 
           {/* Content Textarea */}

@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Heart, MessageCircle, Share, Trophy, Zap, X, User as UserIcon } from 'lucide-react';
+import { Heart, MessageCircle, Share, Trophy, Zap, X, User as UserIcon, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake } from 'lucide-react';
 import { Post, Comment } from '@/types/user';
 import { useAuth } from '@/components/providers/providers';
 import { ReactionButton } from './reaction-button';
@@ -120,6 +120,31 @@ export function PostDetailDialog({ isOpen, onClose, post }: PostDetailDialogProp
     return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
   };
 
+  const getCategoryIcon = (category: Post['category']) => {
+    switch (category) {
+      case 'football': return <Football size={12} className="text-neon-green" />;
+      case 'general_sport': return <HeartHandshake size={12} className="text-blue-400" />;
+      case 'culture': return <BookOpen size={12} className="text-purple-400" />;
+      case 'music': return <Music size={12} className="text-pink-400" />;
+      case 'dance': return <Palette size={12} className="text-yellow-400" />;
+      case 'education': return <GraduationCap size={12} className="text-orange-400" />;
+      default: return null;
+    }
+  };
+
+  const getCategoryLabel = (category: Post['category']) => {
+    switch (category) {
+      case 'football': return 'Fútbol';
+      case 'general_sport': return 'Deporte General';
+      case 'culture': return 'Cultura';
+      case 'music': return 'Música';
+      case 'dance': return 'Baile';
+      case 'education': return 'Educación';
+      case 'other': return 'Otro';
+      default: return '';
+    }
+  };
+
   return (
     <>
       <Dialog open={isOpen} onOpenChange={onClose}>
@@ -161,6 +186,12 @@ export function PostDetailDialog({ isOpen, onClose, post }: PostDetailDialogProp
                       <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
                         <Trophy className="text-yellow-400" size={12} />
                         <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
+                      </div>
+                    )}
+                    {post.category && (
+                      <div className="flex items-center space-x-1 bg-white/10 px-2 py-1 rounded-full text-xs text-gray-300">
+                        {getCategoryIcon(post.category)}
+                        <span>{getCategoryLabel(post.category)}</span>
                       </div>
                     )}
                   </div>

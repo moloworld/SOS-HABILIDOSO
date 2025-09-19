@@ -18,6 +18,7 @@ interface GalleryItem {
   comments: number;
   createdAt: string;
   tags: string[];
+  category: 'football' | 'general_sport' | 'culture' | 'music' | 'dance' | 'education' | 'other'; // Añadido
 }
 
 // Mock gallery data
@@ -31,6 +32,7 @@ const mockGalleryItems: GalleryItem[] = [
     comments: 23,
     createdAt: '2024-01-15T10:30:00Z',
     tags: ['entrenamiento', 'equipo', 'mañana'],
+    category: 'football', // Añadido
   },
   {
     id: '2',
@@ -42,6 +44,7 @@ const mockGalleryItems: GalleryItem[] = [
     comments: 45,
     createdAt: '2024-01-14T16:45:00Z',
     tags: ['gol', 'highlight', 'partido'],
+    category: 'football', // Añadido
   },
   {
     id: '3',
@@ -52,6 +55,7 @@ const mockGalleryItems: GalleryItem[] = [
     comments: 34,
     createdAt: '2024-01-13T20:15:00Z',
     tags: ['victoria', 'celebración', 'equipo'],
+    category: 'football', // Añadido
   },
   {
     id: '4',
@@ -62,6 +66,7 @@ const mockGalleryItems: GalleryItem[] = [
     comments: 28,
     createdAt: '2024-01-12T14:20:00Z',
     tags: ['técnica', 'tiro libre', 'práctica'],
+    category: 'football', // Añadido
   },
   {
     id: '5',
@@ -73,16 +78,41 @@ const mockGalleryItems: GalleryItem[] = [
     comments: 41,
     createdAt: '2024-01-11T18:30:00Z',
     tags: ['jugada', 'gol', 'táctica'],
+    category: 'football', // Añadido
   },
   {
     id: '6',
     type: 'image',
-    url: 'https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=800',
+    url: 'https://images.pexels.com/photos/1618269/pexels-photo-1618269.jpeg?auto=compress&cs=tinysrgb&w=800',
     caption: 'Momento de concentración antes del partido 🧘‍♂️',
     likes: 145,
     comments: 19,
     createdAt: '2024-01-10T15:45:00Z',
     tags: ['concentración', 'preparación', 'mental'],
+    category: 'football', // Añadido
+  },
+  {
+    id: '7',
+    type: 'image',
+    url: 'https://images.pexels.com/photos/1080882/pexels-photo-1080882.jpeg?auto=compress&cs=tinysrgb&w=800',
+    caption: 'Explorando el arte callejero en la ciudad. ¡Mucha creatividad!',
+    likes: 80,
+    comments: 15,
+    createdAt: '2024-01-09T11:00:00Z',
+    tags: ['arte', 'cultura', 'calle'],
+    category: 'culture', // Nueva categoría
+  },
+  {
+    id: '8',
+    type: 'video',
+    url: 'https://images.pexels.com/photos/167491/pexels-photo-167491.jpeg?auto=compress&cs=tinysrgb&w=800',
+    thumbnail: 'https://images.pexels.com/photos/167491/pexels-photo-167491.jpeg?auto=compress&cs=tinysrgb&w=400',
+    caption: 'Sesión de baile contemporáneo. La expresión a través del movimiento.',
+    likes: 120,
+    comments: 25,
+    createdAt: '2024-01-08T19:00:00Z',
+    tags: ['baile', 'arte', 'expresión'],
+    category: 'dance', // Nueva categoría
   },
 ];
 
@@ -132,12 +162,10 @@ export default function GalleryPage() {
                 </h1>
                 <p className="text-gray-400">Todos tus momentos futbolísticos en un solo lugar</p>
               </div>
-              <div className="flex items-center space-x-2">
-                <CyberButton className="flex items-center space-x-2">
+              <CyberButton className="flex items-center space-x-2">
                   <ImageIcon size={16} />
                   <span>Subir Contenido</span>
                 </CyberButton>
-              </div>
             </div>
 
             {/* Stats */}

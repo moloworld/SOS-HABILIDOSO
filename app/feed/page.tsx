@@ -36,6 +36,7 @@ const mockPosts: Post[] = [
       'https://images.pexels.com/photos/1618269/pexels-photo-1618269.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'image',
+    category: 'football', // Añadido
     likes: 156,
     celebrations: 89,
     golazos: 23,
@@ -79,6 +80,7 @@ const mockPosts: Post[] = [
     },
     content: 'Análisis táctico del último partido. Es increíble cómo una buena comunicación puede cambiar completamente el resultado de un juego.',
     type: 'text',
+    category: 'football', // Añadido
     likes: 89,
     celebrations: 45,
     golazos: 67,
@@ -106,6 +108,7 @@ const mockPosts: Post[] = [
       'https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'highlight',
+    category: 'football', // Añadido
     likes: 334,
     celebrations: 198,
     golazos: 156,
@@ -130,7 +133,60 @@ const mockPosts: Post[] = [
       }
     ],
     createdAt: '2024-01-14T17:00:00Z',
-  }
+  },
+  {
+    id: '4',
+    userId: '1',
+    user: {
+      id: '1',
+      email: 'user@example.com',
+      username: 'usuario_habilidoso',
+      displayName: 'Usuario Habilidoso',
+      avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Bailarín',
+      team: 'Ritmo Urbano Crew',
+      followers: 1250,
+      following: 340,
+      posts: 89,
+      createdAt: '2024-01-01T08:00:00Z',
+    },
+    content: '¡Clase de baile urbano increíble hoy! La energía del grupo es contagiosa. ¿Quién más ama el hip-hop?',
+    images: [
+      'https://images.pexels.com/photos/1080882/pexels-photo-1080882.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    type: 'image',
+    category: 'dance', // Nueva categoría
+    likes: 98,
+    celebrations: 50,
+    golazos: 10,
+    comments: [],
+    createdAt: '2024-05-01T18:00:00Z',
+  },
+  {
+    id: '5',
+    userId: '2',
+    user: {
+      id: '2',
+      email: 'maria@example.com',
+      username: 'maria_skills',
+      displayName: 'María González',
+      avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Mediocampista',
+      team: 'Las Águilas FC',
+      followers: 892,
+      following: 234,
+      posts: 56,
+      createdAt: '2024-01-15T10:30:00Z',
+    },
+    content: 'Leyendo un libro fascinante sobre la historia del arte renacentista. ¡Tanta belleza e innovación en una sola época!',
+    type: 'text',
+    category: 'culture', // Nueva categoría
+    likes: 75,
+    celebrations: 30,
+    golazos: 5,
+    comments: [],
+    createdAt: '2024-04-29T12:00:00Z',
+  },
 ];
 
 export default function FeedPage() {
