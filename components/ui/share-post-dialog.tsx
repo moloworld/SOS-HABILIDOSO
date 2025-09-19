@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Share, Check } from 'lucide-react';
 import { toast } from 'sonner';
+import { Input } from '@/components/ui/input'; // ¡Importación faltante!
 
 interface SharePostDialogProps {
   isOpen: boolean;
