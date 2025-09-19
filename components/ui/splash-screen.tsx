@@ -1,12 +1,30 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import logo from '@/app/assets/logo.png'; // Importar el logo
 import { cn } from '@/lib/utils';
 
-// No onAnimationComplete prop needed if parent controls visibility
-export function SplashScreen() {
+interface SplashScreenProps {
+  onAnimationComplete: () => void;
+}
+
+export function SplashScreen({ onAnimationComplete }: SplashScreenProps) {
+  const [showLogo, setShowLogo] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowLogo(false);
+      onAnimationComplete();
+    }, 3000); // La splash screen se mostrará durante 3 segundos
+
+    return () => clearTimeout(timer);
+  }, [onAnimationComplete]);
+
+  if (!showLogo) {
+    return null;
+  }
+
   return (
     <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-gradient-to-br from-cyber-dark via-cyber-gray to-cyber-light text-white">
       <div className="flex flex-col items-center space-y-4">
