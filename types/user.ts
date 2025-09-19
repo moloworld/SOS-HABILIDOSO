@@ -13,6 +13,7 @@ export interface User {
   posts: number;
   createdAt: string;
   friendIds?: string[]; // Nuevo campo para almacenar IDs de amigos
+  interests?: string[]; // Nuevo campo para almacenar intereses del usuario
 }
 
 export interface Post {
@@ -23,6 +24,7 @@ export interface Post {
   images?: string[];
   video?: string;
   type: 'text' | 'image' | 'video' | 'highlight';
+  category: 'football' | 'general_sport' | 'culture' | 'music' | 'dance' | 'education' | 'other'; // Nuevo campo para la categoría de la publicación
   likes: number;
   celebrations: number;
   golazos: number;

@@ -17,6 +17,7 @@ export function AuthPage() {
     displayName: '',
     position: '',
     team: '',
+    interests: '', // Nuevo campo para intereses
   });
 
   const { login, register, user } = useAuth();
@@ -42,7 +43,8 @@ export function AuthPage() {
       if (isLogin) {
         await login(formData.email, formData.password);
       } else {
-        await register(formData);
+        const interestsArray = formData.interests.split(',').map(interest => interest.trim()).filter(interest => interest !== '');
+        await register({ ...formData, interests: interestsArray });
       }
       router.push('/feed');
     } catch (error) {
@@ -78,8 +80,8 @@ export function AuthPage() {
             </div>
             
             <p className="text-xl text-gray-300 leading-relaxed">
-              Conecta con jugadores de todo el mundo, comparte tus mejores jugadas 
-              y descubre nuevos talentos en la plataforma más avanzada del fútbol.
+              Conecta con personas de todo el mundo, comparte tus pasiones 
+              y descubre nuevos talentos en la plataforma más avanzada para entusiastas.
             </p>
           </div>
 
@@ -87,13 +89,13 @@ export function AuthPage() {
             <div className="glass-card p-4 space-y-2">
               <Users className="text-neon-green" size={32} />
               <h3 className="text-white font-semibold">Comunidad Global</h3>
-              <p className="text-gray-400 text-sm">Miles de jugadores conectados</p>
+              <p className="text-gray-400 text-sm">Miles de personas conectadas</p>
             </div>
             
             <div className="glass-card p-4 space-y-2">
               <Trophy className="text-neon-blue" size={32} />
-              <h3 className="text-white font-semibold">Highlights</h3>
-              <p className="text-gray-400 text-sm">Comparte tus mejores momentos</p>
+              <h3 className="text-white font-semibold">Momentos Destacados</h3>
+              <p className="text-gray-400 text-sm">Comparte tus mejores experiencias</p>
             </div>
             
             <div className="glass-card p-4 space-y-2">
@@ -105,7 +107,7 @@ export function AuthPage() {
             <div className="glass-card p-4 space-y-2">
               <Star className="text-neon-blue" size={32} />
               <h3 className="text-white font-semibold">Descubrimiento</h3>
-              <p className="text-gray-400 text-sm">Encuentra nuevos talentos</p>
+              <p className="text-gray-400 text-sm">Encuentra nuevas pasiones</p>
             </div>
           </div>
         </div>
@@ -118,7 +120,7 @@ export function AuthPage() {
             </h2>
             <p className="text-gray-400">
               {isLogin 
-                ? 'Inicia sesión para continuar tu aventura futbolística' 
+                ? 'Inicia sesión para continuar tu aventura' 
                 : 'Crea tu perfil y comienza a conectar'
               }
             </p>
@@ -193,7 +195,7 @@ export function AuthPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
-                    Posición
+                    Posición (Opcional)
                   </label>
                   <input
                     type="text"
@@ -201,13 +203,13 @@ export function AuthPage() {
                     value={formData.position}
                     onChange={handleChange}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
-                    placeholder="Delantero"
+                    placeholder="Ej: Delantero, Bailarín, Músico"
                   />
                 </div>
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
-                    Equipo
+                    Equipo/Grupo (Opcional)
                   </label>
                   <input
                     type="text"
@@ -215,7 +217,21 @@ export function AuthPage() {
                     value={formData.team}
                     onChange={handleChange}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
-                    placeholder="Tu equipo"
+                    placeholder="Ej: Los Habilidosos FC, Banda Sonora"
+                  />
+                </div>
+                
+                <div className="col-span-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Intereses (separados por comas)
+                  </label>
+                  <input
+                    type="text"
+                    name="interests"
+                    value={formData.interests}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
+                    placeholder="Ej: fútbol, música electrónica, arte digital, baile urbano"
                   />
                 </div>
               </div>

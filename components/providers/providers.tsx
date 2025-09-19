@@ -55,6 +55,7 @@ export function Providers({ children }: ProvidersProps) {
       posts: 89,
       createdAt: new Date().toISOString(),
       friendIds: ['2', '3'], // Mock friends
+      interests: ['fútbol', 'videojuegos', 'tecnología'], // Intereses de ejemplo
     };
     
     setUser(mockUser);
@@ -78,6 +79,7 @@ export function Providers({ children }: ProvidersProps) {
       posts: 0,
       createdAt: new Date().toISOString(),
       friendIds: [],
+      interests: userData.interests || [], // Guardar los intereses del registro
     };
     
     setUser(newUser);

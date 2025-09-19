@@ -17,6 +17,7 @@ export default function ProfilePage() {
     bio: '',
     position: '',
     team: '',
+    interests: '', // Nuevo campo para intereses
   });
 
   useEffect(() => {
@@ -30,13 +31,15 @@ export default function ProfilePage() {
       bio: user.bio || '',
       position: user.position || '',
       team: user.team || '',
+      interests: user.interests?.join(', ') || '', // Convertir array a string para el input
     });
   }, [user, router]);
 
   if (!user) return null;
 
   const handleSave = async () => {
-    await updateProfile(formData);
+    const interestsArray = formData.interests.split(',').map(interest => interest.trim()).filter(interest => interest !== '');
+    await updateProfile({ ...formData, interests: interestsArray });
     setIsEditing(false);
   };
 
@@ -156,29 +159,40 @@ export default function ProfilePage() {
           {/* Football Info */}
           <div className="grid lg:grid-cols-2 gap-6">
             <div className="glass-card p-6">
-              <h2 className="text-xl font-bold text-white mb-4">Información Futbolística</h2>
+              <h2 className="text-xl font-bold text-white mb-4">Información General</h2>
               {isEditing ? (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Posición</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Posición/Rol</label>
                     <input
                       type="text"
                       name="position"
                       value={formData.position}
                       onChange={handleChange}
                       className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white"
-                      placeholder="Ej: Delantero"
+                      placeholder="Ej: Delantero, Bailarín, Músico"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Equipo Actual</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Equipo/Grupo Actual</label>
                     <input
                       type="text"
                       name="team"
                       value={formData.team}
                       onChange={handleChange}
                       className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white"
-                      placeholder="Ej: Los Habilidosos FC"
+                      placeholder="Ej: Los Habilidosos FC, Banda Sonora"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Intereses (separados por comas)</label>
+                    <input
+                      type="text"
+                      name="interests"
+                      value={formData.interests}
+                      onChange={handleChange}
+                      className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white"
+                      placeholder="Ej: fútbol, música electrónica, arte digital, baile urbano"
                     />
                   </div>
                 </div>
@@ -187,17 +201,32 @@ export default function ProfilePage() {
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-neon-green rounded-full"></div>
                     <div>
-                      <p className="text-gray-400 text-sm">Posición</p>
+                      <p className="text-gray-400 text-sm">Posición/Rol</p>
                       <p className="text-white font-medium">{user.position || 'No especificada'}</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-neon-blue rounded-full"></div>
                     <div>
-                      <p className="text-gray-400 text-sm">Equipo</p>
-                      <p className="text-white font-medium">{user.team || 'Agente libre'}</p>
+                      <p className="text-gray-400 text-sm">Equipo/Grupo</p>
+                      <p className="text-white font-medium">{user.team || 'Independiente'}</p>
                     </div>
                   </div>
+                  {user.interests && user.interests.length > 0 && (
+                    <div className="flex items-start space-x-3">
+                      <div className="w-3 h-3 bg-purple-400 rounded-full mt-1.5"></div>
+                      <div>
+                        <p className="text-gray-400 text-sm">Intereses</p>
+                        <p className="text-white font-medium flex flex-wrap gap-2">
+                          {user.interests.map((interest, index) => (
+                            <span key={index} className="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">
+                              {interest}
+                            </span>
+                          ))}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -219,7 +248,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-yellow-400">23</div>
-                  <div className="text-sm text-gray-400">Golazos</div>
+                  <div className="text-sm text-gray-400">Momentos Destacados</div>
                 </div>
               </div>
             </div>
