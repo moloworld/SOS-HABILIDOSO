@@ -6,7 +6,7 @@ import { useAuth } from '@/components/providers/providers';
 import { Sidebar } from '@/components/navigation/sidebar';
 import { MobileNav } from '@/components/navigation/mobile-nav';
 import { CyberButton } from '@/components/ui/cyber-button';
-import { Users, UserPlus, MessageCircle, Trophy, Search, Filter, Zap, Clock, X } from 'lucide-react';
+import { Users, UserPlus, MessageCircle, Trophy, Search, Filter, Zap, Clock, X, Check } from 'lucide-react'; // Añadido 'Check' aquí
 import { User } from '@/types/user';
 import { UserProfileDialog } from '@/components/ui/user-profile-dialog'; // Importar el nuevo componente
 
