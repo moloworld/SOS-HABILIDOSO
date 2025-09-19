@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image'; // Importar el componente Image
 import { usePathname } from 'next/navigation';
 import { 
   Home, 
@@ -15,7 +14,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/providers';
 import { cn } from '@/lib/utils';
-import logo from '../../app/assets/logo.png'; // Importar el logo
 
 const navigation = [
   { name: 'Inicio', href: '/feed', icon: Home },
@@ -38,15 +36,9 @@ export function Sidebar() {
       <div className="flex flex-col h-full">
         {/* Logo */}
         <div className="mb-8">
-          <Link href="/feed" className="flex items-center space-x-3 group"> {/* Añadir 'group' para el hover */}
-            <div className="w-10 h-10 bg-gradient-to-r from-neon-green to-neon-blue rounded-lg flex items-center justify-center overflow-hidden">
-              <Image
-                src={logo}
-                alt="SOS-HABILIDOSO Logo"
-                width={40}
-                height={40}
-                className="group-hover:scale-110 group-hover:shadow-neon-green transition-all duration-300" // Efecto hover
-              />
+          <Link href="/feed" className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-gradient-to-r from-neon-green to-neon-blue rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-lg">S</span>
             </div>
             <div>
               <h1 className="text-xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1>
