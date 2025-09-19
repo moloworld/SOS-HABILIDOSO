@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation'; // Importar usePathname
+import React, { useState, useEffect } from 'react';
+// usePathname ya no es necesario aquí si solo se usaba para la splash screen en cada navegación
+// import { usePathname } from 'next/navigation'; 
 import { Providers } from '@/components/providers/providers';
 import { SplashScreen } from '@/components/ui/splash-screen';
 import { Poppins } from 'next/font/google'; // Importar Poppins aquí
@@ -17,26 +18,18 @@ interface RootLayoutClientProps {
 
 export function RootLayoutClient({ children }: RootLayoutClientProps) {
   const [showSplash, setShowSplash] = useState(true);
-  const pathname = usePathname();
-  const initialRender = useRef(true); // Para manejar la primera carga de forma diferente
+  // Eliminamos usePathname ya que no lo usaremos para controlar la splash screen en cada navegación
+  // const pathname = usePathname();
+  // const initialRender = useRef(true); // Ya no es necesario con la lógica simplificada
 
   useEffect(() => {
-    // En la carga inicial del componente, mostramos la splash screen por 3 segundos.
-    if (initialRender.current) {
-      initialRender.current = false;
-      const timer = setTimeout(() => {
-        setShowSplash(false);
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-
-    // En cambios de ruta subsiguientes (navegación), mostramos la splash screen por 3 segundos.
-    setShowSplash(true);
+    // Este efecto se ejecuta solo una vez en la carga inicial del componente.
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 3000);
+    }, 3000); // La splash screen se mostrará durante 3 segundos.
+
     return () => clearTimeout(timer);
-  }, [pathname]); // Este efecto se ejecuta cada vez que la ruta cambia
+  }, []); // El array de dependencias vacío asegura que se ejecute solo una vez al montar.
 
   return (
     <body className={poppins.className}>
