@@ -10,13 +10,15 @@ import {
   Image as ImageIcon,
   Users,
   Settings,
-  LogOut
+  LogOut,
+  Newspaper // Importar el icono de Newspaper
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/providers';
 import { cn } from '@/lib/utils';
 
 const navigation = [
   { name: 'Inicio', href: '/feed', icon: Home },
+  { name: 'Habil News', href: '/habil-news', icon: Newspaper }, // Nueva entrada de navegación
   { name: 'Perfil', href: '/profile', icon: User },
   { name: 'Buscar', href: '/search', icon: Search },
   { name: 'Notificaciones', href: '/notifications', icon: Bell },

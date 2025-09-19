@@ -5,7 +5,21 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { CyberButton } from '@/components/ui/cyber-button';
-import { Image as ImageIcon, Video, MessageSquare, Lightbulb, Plus, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake } from 'lucide-react';
+import { 
+  Image as ImageIcon, 
+  Video, 
+  MessageSquare, 
+  Lightbulb, 
+  Plus, 
+  Football, 
+  Music, 
+  BookOpen, 
+  Palette, 
+  GraduationCap, 
+  HeartHandshake,
+  ChevronDown, // ¡Importación faltante!
+  X // ¡Importación faltante!
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/components/providers/providers';
 import { toast } from 'sonner';
@@ -194,7 +208,7 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
                     placeholder={`URL de la imagen ${index + 1}`}
                     value={url}
                     onChange={(e) => handleImageUrlChange(index, e.target.value)}
-                    className="flex-1 bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-neon-green/50"
+                    className="flex-1 bg-white/10 border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
                   />
                   <CyberButton variant="outline" size="sm" onClick={() => handleRemoveImageUrl(index)}>
                     <X size={16} />
@@ -214,7 +228,7 @@ export function NewPostDialog({ isOpen, onClose, onPostCreated }: NewPostDialogP
               placeholder="URL del video (YouTube, Vimeo, etc.)"
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
-              className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-neon-green/50"
+              className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-green/50"
             />
           )}
         </div>
