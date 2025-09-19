@@ -5,8 +5,9 @@ import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal } from 'lucide
 import { Post } from '@/types/user';
 import { ReactionButton } from './reaction-button';
 import { CyberButton } from './cyber-button';
-import { SharePostDialog } from './share-post-dialog'; // Importar el nuevo componente
-import { PostDetailDialog } from './post-detail-dialog'; // Importar el nuevo componente
+import { SharePostDialog } from './share-post-dialog';
+import { PostDetailDialog } from './post-detail-dialog';
+import { UserProfileDialog } from './user-profile-dialog'; // Importar el nuevo componente
 
 interface PostCardProps {
   post: Post;
@@ -21,15 +22,13 @@ export function PostCard({ post }: PostCardProps) {
     golazos: post.golazos,
   });
   const [userReaction, setUserReaction] = useState<string | null>(null);
-  const [isShareDialogOpen, setIsShareDialogOpen] = useState(false); // Estado para el diálogo de compartir
-  const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false); // Estado para el diálogo de detalles
+  const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
+  const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
+  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false); // Nuevo estado
+  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null); // Nuevo estado
 
   const handleReaction = (type: 'like' | 'celebration' | 'golazo') => {
-    // Prevent opening detail dialog when reacting
-    // This logic should ideally be handled by a global state or a more robust reaction system
-    // For now, we'll just update the local state.
     if (userReaction === type) {
-      // Remove reaction
       setReactions(prev => ({
         ...prev,
         [type === 'like' ? 'likes' : type === 'celebration' ? 'celebrations' : 'golazos']: 
@@ -37,17 +36,14 @@ export function PostCard({ post }: PostCardProps) {
       }));
       setUserReaction(null);
     } else {
-      // Add new reaction, remove old one if exists
       setReactions(prev => {
         const newReactions = { ...prev };
         
-        // Remove old reaction
         if (userReaction) {
           const oldKey = userReaction === 'like' ? 'likes' : userReaction === 'celebration' ? 'celebrations' : 'golazos';
           newReactions[oldKey] = newReactions[oldKey] - 1;
         }
         
-        // Add new reaction
         const newKey = type === 'like' ? 'likes' : type === 'celebration' ? 'celebrations' : 'golazos';
         newReactions[newKey] = newReactions[newKey] + 1;
         
@@ -59,23 +55,26 @@ export function PostCard({ post }: PostCardProps) {
 
   const handleComment = () => {
     if (newComment.trim()) {
-      // Add comment logic here
       setNewComment('');
     }
   };
 
   const handleShare = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent opening detail dialog
+    e.stopPropagation();
     setIsShareDialogOpen(true);
   };
 
   const handleOpenDetailDialog = (e: React.MouseEvent) => {
-    // Only open detail dialog if click is not on an interactive element
     const target = e.target as HTMLElement;
     const isInteractive = target.closest('button') || target.closest('a') || target.closest('input') || target.closest('textarea');
     if (!isInteractive) {
       setIsDetailDialogOpen(true);
     }
+  };
+
+  const handleOpenUserProfile = (user: Post['user']) => {
+    setSelectedUserForProfile(user);
+    setIsUserProfileDialogOpen(true);
   };
 
   const formatTimeAgo = (dateString: string) => {
@@ -97,38 +96,43 @@ export function PostCard({ post }: PostCardProps) {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <img
-              src={post.user.avatar}
-              alt={post.user.displayName}
-              className="w-12 h-12 rounded-full ring-2 ring-neon-green/50"
-            />
-            <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="font-semibold text-white">{post.user.displayName}</h3>
-                <span className="text-gray-400 text-sm">@{post.user.username}</span>
-                {post.type === 'highlight' && (
-                  <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
-                    <Trophy className="text-yellow-400" size={12} />
-                    <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
-                  </div>
-                )}
+            <button 
+              onClick={(e) => { e.stopPropagation(); handleOpenUserProfile(post.user); }}
+              className="flex items-center space-x-3 group"
+            >
+              <img
+                src={post.user.avatar}
+                alt={post.user.displayName}
+                className="w-12 h-12 rounded-full ring-2 ring-neon-green/50 group-hover:ring-neon-blue transition-all duration-300"
+              />
+              <div>
+                <div className="flex items-center space-x-2">
+                  <h3 className="font-semibold text-white group-hover:text-neon-green transition-colors">{post.user.displayName}</h3>
+                  <span className="text-gray-400 text-sm group-hover:text-white transition-colors">@{post.user.username}</span>
+                  {post.type === 'highlight' && (
+                    <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
+                      <Trophy className="text-yellow-400" size={12} />
+                      <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center space-x-2 text-sm text-gray-400">
+                  {post.user.position && (
+                    <>
+                      <span>{post.user.position}</span>
+                      <span>•</span>
+                    </>
+                  )}
+                  {post.user.team && (
+                    <>
+                      <span>{post.user.team}</span>
+                      <span>•</span>
+                    </>
+                  )}
+                  <span>{formatTimeAgo(post.createdAt)}</span>
+                </div>
               </div>
-              <div className="flex items-center space-x-2 text-sm text-gray-400">
-                {post.user.position && (
-                  <>
-                    <span>{post.user.position}</span>
-                    <span>•</span>
-                  </>
-                )}
-                {post.user.team && (
-                  <>
-                    <span>{post.user.team}</span>
-                    <span>•</span>
-                  </>
-                )}
-                <span>{formatTimeAgo(post.createdAt)}</span>
-              </div>
-            </div>
+            </button>
           </div>
           
           <button className="p-2 hover:bg-white/10 rounded-lg transition-colors" onClick={(e) => e.stopPropagation()}>
@@ -244,8 +248,8 @@ export function PostCard({ post }: PostCardProps) {
             {/* Add Comment */}
             <div className="flex space-x-3">
               <img
-                src={currentUser?.avatar || 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400'}
-                alt={currentUser?.displayName || 'Tu avatar'}
+                src={post.user.avatar} // Usar el avatar del usuario actual para el comentario
+                alt={post.user.displayName}
                 className="w-8 h-8 rounded-full ring-2 ring-neon-green/30"
               />
               <div className="flex-1 flex space-x-2">
@@ -307,6 +311,14 @@ export function PostCard({ post }: PostCardProps) {
           isOpen={isDetailDialogOpen}
           onClose={() => setIsDetailDialogOpen(false)}
           post={post}
+        />
+      )}
+
+      {isUserProfileDialogOpen && selectedUserForProfile && (
+        <UserProfileDialog
+          isOpen={isUserProfileDialogOpen}
+          onClose={() => setIsUserProfileDialogOpen(false)}
+          profileUser={selectedUserForProfile}
         />
       )}
     </>

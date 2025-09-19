@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User } from '@/types/user';
+import { toast } from 'sonner'; // Importar toast para notificaciones
 
 interface AuthContextType {
   user: User | null;
@@ -9,6 +10,7 @@ interface AuthContextType {
   register: (userData: Partial<User>) => Promise<void>;
   logout: () => void;
   updateProfile: (userData: Partial<User>) => Promise<void>;
+  toggleFriendStatus: (targetUserId: string, currentStatus: 'none' | 'pending' | 'friends') => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -52,6 +54,7 @@ export function Providers({ children }: ProvidersProps) {
       following: 340,
       posts: 89,
       createdAt: new Date().toISOString(),
+      friendIds: ['2', '3'], // Mock friends
     };
     
     setUser(mockUser);
@@ -74,6 +77,7 @@ export function Providers({ children }: ProvidersProps) {
       following: 0,
       posts: 0,
       createdAt: new Date().toISOString(),
+      friendIds: [],
     };
     
     setUser(newUser);
@@ -93,12 +97,46 @@ export function Providers({ children }: ProvidersProps) {
     }
   };
 
+  const toggleFriendStatus = async (targetUserId: string, currentStatus: 'none' | 'pending' | 'friends') => {
+    if (!user) {
+      toast.error('Debes iniciar sesión para gestionar conexiones.');
+      return;
+    }
+
+    let updatedFriendIds = [...(user.friendIds || [])];
+    let message = '';
+
+    switch (currentStatus) {
+      case 'none':
+        // Simulate sending a request (add to pending, for now just add to friends)
+        updatedFriendIds.push(targetUserId);
+        message = 'Solicitud de conexión enviada.';
+        break;
+      case 'pending':
+        // Simulate accepting a request (already in friendIds, just change status if we had one)
+        // For this mock, 'pending' means it's already in friendIds, so we just confirm.
+        message = 'Solicitud de conexión aceptada.';
+        break;
+      case 'friends':
+        // Simulate removing a friend
+        updatedFriendIds = updatedFriendIds.filter(id => id !== targetUserId);
+        message = 'Conexión eliminada.';
+        break;
+    }
+
+    const updatedUser = { ...user, friendIds: updatedFriendIds };
+    setUser(updatedUser);
+    localStorage.setItem('sos-user', JSON.stringify(updatedUser));
+    toast.success(message);
+  };
+
   const value = {
     user,
     login,
     register,
     logout,
     updateProfile,
+    toggleFriendStatus,
   };
 
   return (

@@ -12,6 +12,7 @@ export interface User {
   following: number;
   posts: number;
   createdAt: string;
+  friendIds?: string[]; // Nuevo campo para almacenar IDs de amigos
 }
 
 export interface Post {

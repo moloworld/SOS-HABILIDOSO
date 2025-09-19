@@ -6,8 +6,9 @@ import { useAuth } from '@/components/providers/providers';
 import { Sidebar } from '@/components/navigation/sidebar';
 import { MobileNav } from '@/components/navigation/mobile-nav';
 import { CyberButton } from '@/components/ui/cyber-button';
-import { Users, UserPlus, MessageCircle, Trophy, Search, Filter, Zap } from 'lucide-react';
+import { Users, UserPlus, MessageCircle, Trophy, Search, Filter, Zap, Clock, X } from 'lucide-react';
 import { User } from '@/types/user';
+import { UserProfileDialog } from '@/components/ui/user-profile-dialog'; // Importar el nuevo componente
 
 interface Connection {
   id: string;
@@ -35,6 +36,7 @@ const mockConnections: Connection[] = [
       following: 234,
       posts: 56,
       createdAt: '2024-01-15T10:30:00Z',
+      friendIds: ['1'], // María es amiga del usuario actual (id: '1')
     },
     status: 'connected',
     connectionDate: '2024-01-10T14:20:00Z',
@@ -56,6 +58,7 @@ const mockConnections: Connection[] = [
       following: 187,
       posts: 78,
       createdAt: '2024-01-10T14:20:00Z',
+      friendIds: ['1'], // Carlos es amigo del usuario actual (id: '1')
     },
     status: 'connected',
     connectionDate: '2024-01-08T16:45:00Z',
@@ -77,8 +80,9 @@ const mockConnections: Connection[] = [
       following: 456,
       posts: 112,
       createdAt: '2024-01-05T09:15:00Z',
+      friendIds: [], // Ana no es amiga del usuario actual
     },
-    status: 'pending',
+    status: 'pending', // Asumimos que el usuario actual le envió una solicitud
     mutualFriends: 5,
     compatibility: 92,
   },
@@ -97,6 +101,7 @@ const mockConnections: Connection[] = [
       following: 123,
       posts: 34,
       createdAt: '2024-01-20T08:45:00Z',
+      friendIds: [], // Luis no es amigo del usuario actual
     },
     status: 'suggested',
     mutualFriends: 15,
@@ -117,6 +122,7 @@ const mockConnections: Connection[] = [
       following: 289,
       posts: 67,
       createdAt: '2024-01-18T11:30:00Z',
+      friendIds: [], // Sofía no es amiga del usuario actual
     },
     status: 'suggested',
     mutualFriends: 7,
@@ -125,38 +131,64 @@ const mockConnections: Connection[] = [
 ];
 
 export default function FriendsPage() {
-  const { user } = useAuth();
+  const { user: currentUser, toggleFriendStatus } = useAuth();
   const router = useRouter();
   const [connections, setConnections] = useState<Connection[]>(mockConnections);
   const [filter, setFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false);
+  const [selectedUserForProfile, setSelectedUserForProfile] = useState<User | null>(null);
 
   useEffect(() => {
-    if (!user) {
+    if (!currentUser) {
       router.push('/');
+    } else {
+      // Update connection statuses based on currentUser's friendIds
+      setConnections(prev => prev.map(conn => {
+        if (currentUser.friendIds?.includes(conn.user.id)) {
+          return { ...conn, status: 'connected' };
+        }
+        // This mock doesn't handle incoming pending requests, only outgoing.
+        // For a real app, you'd fetch actual pending requests.
+        return conn;
+      }));
     }
-  }, [user, router]);
+  }, [currentUser, router]);
 
-  if (!user) return null;
+  if (!currentUser) return null;
 
-  const handleConnect = (connectionId: string) => {
-    setConnections(prev =>
-      prev.map(conn =>
-        conn.id === connectionId
-          ? { 
-              ...conn, 
-              status: conn.status === 'suggested' ? 'pending' : 'connected',
-              connectionDate: conn.status === 'pending' ? new Date().toISOString() : conn.connectionDate
-            }
-          : conn
-      )
-    );
+  const handleConnect = async (connectionId: string, currentStatus: 'none' | 'pending' | 'friends') => {
+    const targetConnection = connections.find(c => c.id === connectionId);
+    if (targetConnection) {
+      await toggleFriendStatus(targetConnection.user.id, currentStatus);
+      // Update local state to reflect the change
+      setConnections(prev =>
+        prev.map(conn =>
+          conn.id === connectionId
+            ? { 
+                ...conn, 
+                status: currentStatus === 'none' ? 'pending' : 'connected', // Simplified status update
+                connectionDate: currentStatus === 'pending' ? new Date().toISOString() : conn.connectionDate
+              }
+            : conn
+        )
+      );
+    }
   };
 
-  const handleDisconnect = (connectionId: string) => {
-    setConnections(prev =>
-      prev.filter(conn => conn.id !== connectionId)
-    );
+  const handleDisconnect = async (connectionId: string) => {
+    const targetConnection = connections.find(c => c.id === connectionId);
+    if (targetConnection) {
+      await toggleFriendStatus(targetConnection.user.id, 'friends'); // Treat as removing a friend
+      setConnections(prev =>
+        prev.filter(conn => conn.id !== connectionId)
+      );
+    }
+  };
+
+  const handleOpenUserProfile = (user: User) => {
+    setSelectedUserForProfile(user);
+    setIsUserProfileDialogOpen(true);
   };
 
   const filteredConnections = connections.filter(conn => {
@@ -219,7 +251,7 @@ export default function FriendsPage() {
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-purple-400">
-                  {Math.round(connections.reduce((sum, c) => sum + c.compatibility, 0) / connections.length)}%
+                  {connections.length > 0 ? Math.round(connections.reduce((sum, c) => sum + c.compatibility, 0) / connections.length) : 0}%
                 </div>
                 <div className="text-sm text-gray-400">Compatibilidad</div>
               </div>
@@ -278,27 +310,33 @@ export default function FriendsPage() {
               filteredConnections.map((connection) => (
                 <div key={connection.id} className="football-card p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="relative">
+                    <button 
+                      onClick={() => handleOpenUserProfile(connection.user)}
+                      className="relative group"
+                    >
                       <img
                         src={connection.user.avatar}
                         alt={connection.user.displayName}
-                        className="w-16 h-16 rounded-full ring-2 ring-neon-green/50"
+                        className="w-16 h-16 rounded-full ring-2 ring-neon-green/50 group-hover:ring-neon-blue transition-all duration-300"
                       />
                       {connection.status === 'connected' && (
                         <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-neon-green rounded-full flex items-center justify-center">
                           <Zap size={12} className="text-white" />
                         </div>
                       )}
-                    </div>
+                    </button>
                     
                     <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-1">
-                        <h3 className="text-lg font-semibold text-white">{connection.user.displayName}</h3>
-                        <span className="text-gray-400">@{connection.user.username}</span>
+                      <button 
+                        onClick={() => handleOpenUserProfile(connection.user)}
+                        className="flex items-center space-x-2 mb-1 group"
+                      >
+                        <h3 className="text-lg font-semibold text-white group-hover:text-neon-green transition-colors">{connection.user.displayName}</h3>
+                        <span className="text-gray-400 group-hover:text-white transition-colors">@{connection.user.username}</span>
                         {connection.status === 'connected' && (
                           <Trophy className="text-yellow-400" size={16} />
                         )}
-                      </div>
+                      </button>
                       
                       <div className="flex items-center space-x-4 text-sm text-gray-400 mb-2">
                         {connection.user.position && (
@@ -338,7 +376,7 @@ export default function FriendsPage() {
                     <div className="flex flex-col space-y-2">
                       {connection.status === 'suggested' && (
                         <CyberButton
-                          onClick={() => handleConnect(connection.id)}
+                          onClick={() => handleConnect(connection.id, 'none')}
                           className="flex items-center space-x-2"
                         >
                           <UserPlus size={16} />
@@ -348,11 +386,11 @@ export default function FriendsPage() {
                       
                       {connection.status === 'pending' && (
                         <CyberButton
-                          onClick={() => handleConnect(connection.id)}
+                          onClick={() => handleConnect(connection.id, 'pending')}
                           variant="outline"
                           className="flex items-center space-x-2"
                         >
-                          <Trophy size={16} />
+                          <Check size={16} />
                           <span>Aceptar</span>
                         </CyberButton>
                       )}
@@ -409,7 +447,7 @@ export default function FriendsPage() {
                     </div>
                     <CyberButton 
                       size="sm" 
-                      onClick={() => handleConnect(connection.id)}
+                      onClick={() => handleConnect(connection.id, 'none')}
                     >
                       Conectar
                     </CyberButton>
@@ -422,6 +460,14 @@ export default function FriendsPage() {
       </main>
 
       <MobileNav />
+
+      {isUserProfileDialogOpen && selectedUserForProfile && (
+        <UserProfileDialog
+          isOpen={isUserProfileDialogOpen}
+          onClose={() => setIsUserProfileDialogOpen(false)}
+          profileUser={selectedUserForProfile}
+        />
+      )}
     </div>
   );
 }
