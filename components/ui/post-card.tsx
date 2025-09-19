@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake } from 'lucide-react';
+import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake, Plus } from 'lucide-react'; // Asegurarse de que Plus esté importado
 import { Post } from '@/types/user';
 import { ReactionButton } from './reaction-button';
 import { CyberButton } from './cyber-button';
 import { SharePostDialog } from './share-post-dialog';
 import { PostDetailDialog } from './post-detail-dialog';
-import { UserProfileDialog } from './user-profile-dialog'; // Importar el nuevo componente
+import { UserProfileDialog } from './user-profile-dialog';
 
 interface PostCardProps {
   post: Post;
@@ -24,8 +24,8 @@ export function PostCard({ post }: PostCardProps) {
   const [userReaction, setUserReaction] = useState<string | null>(null);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
   const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
-  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false); // Nuevo estado
-  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null); // Nuevo estado
+  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false);
+  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null);
 
   const handleReaction = (type: 'like' | 'celebration' | 'golazo') => {
     if (userReaction === type) {
@@ -95,6 +95,7 @@ export function PostCard({ post }: PostCardProps) {
       case 'music': return <Music size={12} className="text-pink-400" />;
       case 'dance': return <Palette size={12} className="text-yellow-400" />;
       case 'education': return <GraduationCap size={12} className="text-orange-400" />;
+      case 'other': return <Plus size={12} className="text-gray-400" />; // Manejo explícito para 'other'
       default: return null;
     }
   };

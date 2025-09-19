@@ -5,14 +5,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Heart, MessageCircle, Share, Trophy, Zap, X, User as UserIcon, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake } from 'lucide-react';
+import { Heart, MessageCircle, Share, Trophy, Zap, X, User as UserIcon, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake, Plus } from 'lucide-react'; // Asegurarse de que Plus esté importado
 import { Post, Comment } from '@/types/user';
 import { useAuth } from '@/components/providers/providers';
 import { ReactionButton } from './reaction-button';
 import { SharePostDialog } from './share-post-dialog';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { UserProfileDialog } from './user-profile-dialog'; // Importar el nuevo componente
+import { UserProfileDialog } from './user-profile-dialog';
 
 interface PostDetailDialogProps {
   isOpen: boolean;
@@ -29,10 +29,10 @@ export function PostDetailDialog({ isOpen, onClose, post }: PostDetailDialogProp
     celebrations: post.celebrations,
     golazos: post.golazos,
   });
-  const [userReaction, setUserReaction] = useState<string | null>(null); // Simulate user's current reaction
+  const [userReaction, setUserReaction] = useState<string | null>(null);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
-  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false); // Nuevo estado
-  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null); // Nuevo estado
+  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false);
+  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null);
 
   useEffect(() => {
     setPostComments(post.comments || []);
@@ -128,6 +128,7 @@ export function PostDetailDialog({ isOpen, onClose, post }: PostDetailDialogProp
       case 'music': return <Music size={12} className="text-pink-400" />;
       case 'dance': return <Palette size={12} className="text-yellow-400" />;
       case 'education': return <GraduationCap size={12} className="text-orange-400" />;
+      case 'other': return <Plus size={12} className="text-gray-400" />; // Manejo explícito para 'other'
       default: return null;
     }
   };
