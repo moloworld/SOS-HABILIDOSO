@@ -8,7 +8,8 @@ import {
   Search, 
   Bell, 
   Users,
-  Newspaper // Importar el icono de Newspaper
+  Newspaper,
+  MessageSquare // Importar el nuevo icono
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/providers';
 import { cn } from '@/lib/utils';
@@ -16,8 +17,9 @@ import { cn } from '@/lib/utils';
 const navigation = [
   { name: 'Inicio', href: '/feed', icon: Home },
   { name: 'Buscar', href: '/search', icon: Search },
-  { name: 'Habil News', href: '/habil-news', icon: Newspaper }, // Nueva entrada de navegación
   { name: 'Amigos', href: '/friends', icon: Users },
+  { name: 'Habil News', href: '/habil-news', icon: Newspaper },
+  { name: 'Mensajes', href: '/messages', icon: MessageSquare }, // Nuevo botón
   { name: 'Notificaciones', href: '/notifications', icon: Bell },
   { name: 'Perfil', href: '/profile', icon: User },
 ];
@@ -38,7 +40,7 @@ export function MobileNav() {
               key={item.name}
               href={item.href}
               className={cn(
-                'flex flex-col items-center space-y-1 px-3 py-2 rounded-lg transition-all duration-300',
+                'flex flex-col items-center space-y-1 px-2 py-2 rounded-lg transition-all duration-300', // Reducido px-3 a px-2
                 isActive 
                   ? 'text-neon-green' 
                   : 'text-gray-400 hover:text-white'

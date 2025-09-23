@@ -7,8 +7,10 @@ import { Sidebar } from '@/components/navigation/sidebar';
 import { MobileNav } from '@/components/navigation/mobile-nav';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Camera, Edit2, MapPin, Calendar, Users, Image as ImageIcon, MessageCircle, UserPlus, Check, Clock, X } from 'lucide-react';
-import { User } from '@/types/user';
+import { User, Post } from '@/types/user'; // Importar Post
 import { toast } from 'sonner';
+import { PostCard } from '@/components/ui/post-card'; // Importar PostCard
+import { mockPosts } from '@/app/feed/page'; // Importar mockPosts
 
 // Mock data for other users (you would fetch this from a database)
 const mockUsers: User[] = [
@@ -27,6 +29,7 @@ const mockUsers: User[] = [
     posts: 56,
     createdAt: '2024-01-15T10:30:00Z',
     friendIds: ['1'], // Assuming current user (id: '1') is friends with Maria
+    interests: ['fútbol', 'estrategia', 'entrenamiento'],
   },
   {
     id: '3',
@@ -43,6 +46,7 @@ const mockUsers: User[] = [
     posts: 78,
     createdAt: '2024-01-10T14:20:00Z',
     friendIds: ['1'], // Assuming current user (id: '1') is friends with Carlos
+    interests: ['portería', 'táctica', 'reflejos'],
   },
   {
     id: '4',
@@ -59,6 +63,7 @@ const mockUsers: User[] = [
     posts: 112,
     createdAt: '2024-01-05T09:15:00Z',
     friendIds: [],
+    interests: ['goles', 'velocidad', 'remate'],
   },
   {
     id: '5',
@@ -75,6 +80,7 @@ const mockUsers: User[] = [
     posts: 34,
     createdAt: '2024-01-20T08:45:00Z',
     friendIds: [],
+    interests: ['defensa', 'liderazgo', 'fuerza'],
   },
 ];
 
@@ -85,6 +91,7 @@ export default function UserProfileViewPage() {
   const userId = params.id as string;
   const [profileUser, setProfileUser] = useState<User | null>(null);
   const [friendStatus, setFriendStatus] = useState<'none' | 'pending' | 'friends'>('none');
+  const [userPosts, setUserPosts] = useState<Post[]>([]);
 
   useEffect(() => {
     if (!currentUser) {
@@ -95,6 +102,7 @@ export default function UserProfileViewPage() {
     if (userId === currentUser.id) {
       setProfileUser(currentUser);
       setFriendStatus('friends'); // Current user is always "friends" with themselves
+      setUserPosts(mockPosts.filter(post => post.userId === currentUser.id));
     } else {
       // Simulate fetching user data
       const foundUser = mockUsers.find(u => u.id === userId);
@@ -106,6 +114,7 @@ export default function UserProfileViewPage() {
           // In a real app, you'd check for pending requests here
           setFriendStatus('none');
         }
+        setUserPosts(mockPosts.filter(post => post.userId === foundUser.id));
       } else {
         toast.error('Usuario no encontrado.');
         router.push('/feed'); // Redirect if user not found
@@ -163,7 +172,7 @@ export default function UserProfileViewPage() {
         );
       case 'friends':
         return (
-          <div className="flex space-x-2">
+          <div className="flex flex-wrap gap-2">
             <CyberButton variant="outline">
               <MessageCircle size={16} className="mr-2" />
               <span>Mensaje</span>
@@ -188,7 +197,7 @@ export default function UserProfileViewPage() {
     <div className="min-h-screen">
       <Sidebar />
       
-      <main className="lg:ml-64 pb-20 lg:pb-0">
+      <main className="pb-20 lg:ml-64 lg:pb-0">
         <div className="max-w-4xl mx-auto p-4 space-y-6">
           {/* Cover Photo & Profile */}
           <div className="glass-card overflow-hidden">
@@ -263,6 +272,21 @@ export default function UserProfileViewPage() {
                     <p className="text-white font-medium">{profileUser.team || 'Agente libre'}</p>
                   </div>
                 </div>
+                {profileUser.interests && profileUser.interests.length > 0 && (
+                    <div className="flex items-start space-x-3">
+                      <div className="w-3 h-3 bg-purple-400 rounded-full mt-1.5"></div>
+                      <div>
+                        <p className="text-gray-400 text-sm">Intereses</p>
+                        <p className="text-white font-medium flex flex-wrap gap-2">
+                          {profileUser.interests.map((interest, index) => (
+                            <span key={index} className="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">
+                              {interest}
+                            </span>
+                          ))}
+                        </p>
+                      </div>
+                    </div>
+                  )}
               </div>
             </div>
 
@@ -300,16 +324,38 @@ export default function UserProfileViewPage() {
             </div>
             
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[1, 2, 3, 4].map((item) => (
-                <div key={item} className="aspect-square bg-white/5 rounded-xl overflow-hidden hover:bg-white/10 transition-colors cursor-pointer">
-                  <img
-                    src={`https://images.pexels.com/photos/${item === 1 ? '274422' : item === 2 ? '1884574' : item === 3 ? '1618269' : '3621104'}/pexels-photo-${item === 1 ? '274422' : item === 2 ? '1884574' : item === 3 ? '1618269' : '3621104'}.jpeg?auto=compress&cs=tinysrgb&w=400`}
-                    alt={`Activity ${item}`}
-                    className="w-full h-full object-cover"
-                  />
+              {userPosts.slice(0, 4).map((postItem) => ( // Mostrar hasta 4 publicaciones recientes
+                <div key={postItem.id} className="aspect-square bg-white/5 rounded-xl overflow-hidden hover:bg-white/10 transition-colors cursor-pointer">
+                  {postItem.images && postItem.images.length > 0 ? (
+                    <img
+                      src={postItem.images[0]} // Usar la primera imagen de la publicación
+                      alt={postItem.content}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : postItem.video ? (
+                    <div className="relative w-full h-full flex items-center justify-center bg-black">
+                      <video
+                        src={postItem.video}
+                        className="w-full h-full object-cover"
+                        poster="https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=400" // Placeholder
+                      />
+                      <Play className="absolute text-white" size={32} />
+                    </div>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gray-800 text-gray-400 text-center p-2">
+                      <p className="text-sm line-clamp-3">{postItem.content}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
+            {userPosts.length > 4 && (
+              <div className="text-center mt-4">
+                <CyberButton variant="outline" size="lg">
+                  Ver todas las publicaciones
+                </CyberButton>
+              </div>
+            )}
           </div>
         </div>
       </main>

@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import logo from '../../app/assets/logo.png'; // Importar el logo directamente
+// import logo from '../../app/assets/logo.png'; // Eliminar esta importación
 import { useAuth } from '@/components/providers/providers';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Zap, Users, Trophy, Star } from 'lucide-react';
+import { TruncatedIcosahedron } from '@/components/ui/truncated-icosahedron';
 
 export function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -17,23 +18,17 @@ export function AuthPage() {
     displayName: '',
     position: '',
     team: '',
-    interests: '', // Nuevo campo para intereses
+    interests: '',
   });
 
   const { login, register, user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!user) {
-      router.push('/');
+    if (user) {
+      router.push('/feed');
     }
   }, [user, router]);
-
-  // Redirect if already logged in
-  if (user) {
-    router.push('/feed');
-    return null;
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +41,6 @@ export function AuthPage() {
         const interestsArray = formData.interests.split(',').map(interest => interest.trim()).filter(interest => interest !== '');
         await register({ ...formData, interests: interestsArray });
       }
-      router.push('/feed');
     } catch (error) {
       console.error('Authentication error:', error);
     } finally {
@@ -62,21 +56,23 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left Side - Hero */}
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <TruncatedIcosahedron />
+      </div>
+
+      <div className="relative z-10 w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
         <div className="space-y-8">
           <div className="space-y-4">
-            {/* Contenedor para el logo y el título, centrado */}
             <div className="flex flex-col items-center justify-center mb-4">
               <img 
-                src={logo.src}
+                src="/logo.png" // Usar la ruta pública
                 alt="SOS-HABILIDOSO Logo" 
-                width={200} // Aumentado el tamaño del logo
-                height={200} // Aumentado el tamaño del logo
+                width={200} 
+                height={200} 
                 className="mb-4" 
               />
-              <h1 className="text-6xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1> {/* Aumentado el tamaño del texto */}
+              <h1 className="text-6xl font-bold text-neon-green font-hastro">HABILIDO-SOS</h1>
             </div>
             
             <p className="text-xl text-gray-300 leading-relaxed">
@@ -112,7 +108,6 @@ export function AuthPage() {
           </div>
         </div>
 
-        {/* Right Side - Auth Form */}
         <div className="glass-card p-8 space-y-6">
           <div className="space-y-2 text-center">
             <h2 className="text-2xl font-bold text-white">

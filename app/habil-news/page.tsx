@@ -7,148 +7,161 @@ import { Sidebar } from '@/components/navigation/sidebar';
 import { MobileNav } from '@/components/navigation/mobile-nav';
 import { PostCard } from '@/components/ui/post-card';
 import { CyberButton } from '@/components/ui/cyber-button';
-import { Newspaper, Filter, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake, Plus } from 'lucide-react';
+import { Plus, Newspaper } from 'lucide-react'; // Usar Newspaper para Habil News
 import { Post } from '@/types/user';
 import { NewPostDialog } from '@/components/ui/new-post-dialog';
 import { Toaster } from 'sonner';
 
-// Mock data for posts (similar to feed, but can be expanded for news)
-const mockNewsPosts: Post[] = [
+// Mock data for Habil News posts (diverse categories)
+const mockHabilNewsPosts: Post[] = [
   {
-    id: 'news-1',
-    userId: '2',
+    id: 'hn1',
+    userId: '6',
     user: {
-      id: '2',
-      email: 'maria@example.com',
-      username: 'maria_skills',
-      displayName: 'María González',
-      avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Mediocampista',
-      team: 'Las Águilas FC',
-      followers: 892,
-      following: 234,
-      posts: 56,
-      createdAt: '2024-01-15T10:30:00Z',
+      id: '6',
+      email: 'sofia@example.com',
+      username: 'sofia_art',
+      displayName: 'Sofía Arteaga',
+      avatar: 'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Artista Digital',
+      team: 'Creative Minds',
+      followers: 500,
+      following: 150,
+      posts: 30,
+      createdAt: '2024-02-01T09:00:00Z',
     },
-    content: '¡El fútbol femenino sigue rompiendo barreras! Gran victoria de la selección en el último amistoso. ¡El futuro es brillante! #FutbolFemenino #Deporte',
+    content: 'Explorando las nuevas tendencias en arte digital y cómo la IA está transformando el proceso creativo. ¡El futuro es ahora! ✨',
     images: [
-      'https://images.pexels.com/photos/159360/pexels-photo-159360.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'image',
-    category: 'football',
-    likes: 210,
-    celebrations: 120,
-    golazos: 30,
-    comments: [],
-    createdAt: '2024-05-10T09:00:00Z',
-  },
-  {
-    id: 'news-2',
-    userId: '3',
-    user: {
-      id: '3',
-      email: 'carlos@example.com',
-      username: 'carlos_gk',
-      displayName: 'Carlos Mendoza',
-      avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Portero',
-      team: 'Defensores United',
-      followers: 654,
-      following: 187,
-      posts: 78,
-      createdAt: '2024-01-10T14:20:00Z',
-    },
-    content: 'Descubriendo la historia detrás de la música clásica. Cada pieza es un viaje en el tiempo. ¿Cuál es su compositor favorito? #Cultura #MúsicaClásica',
-    images: [
-      'https://images.pexels.com/photos/164745/pexels-photo-164745.jpeg?auto=compress&cs=tinysrgb&w=800',
-    ],
-    type: 'image',
-    category: 'music',
-    likes: 95,
-    celebrations: 40,
+    category: 'culture',
+    likes: 85,
+    celebrations: 15,
     golazos: 5,
     comments: [],
-    createdAt: '2024-05-09T14:30:00Z',
+    createdAt: '2024-05-10T11:00:00Z',
   },
   {
-    id: 'news-3',
-    userId: '1',
+    id: 'hn2',
+    userId: '7',
     user: {
-      id: '1',
-      email: 'user@example.com',
-      username: 'usuario_habilidoso',
-      displayName: 'Usuario Habilidoso',
-      avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Bailarín',
-      team: 'Ritmo Urbano Crew',
-      followers: 1250,
-      following: 340,
-      posts: 89,
-      createdAt: '2024-01-01T08:00:00Z',
+      id: '7',
+      email: 'david@example.com',
+      username: 'david_beats',
+      displayName: 'David Ritmo',
+      avatar: 'https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Productor Musical',
+      team: 'Sound Waves Studio',
+      followers: 720,
+      following: 210,
+      posts: 45,
+      createdAt: '2024-01-20T14:00:00Z',
     },
-    content: 'La importancia de la educación financiera desde temprana edad. ¡Invertir en conocimiento siempre rinde frutos! #Educacion #Finanzas',
-    type: 'text',
-    category: 'education',
-    likes: 180,
-    celebrations: 70,
+    content: 'Mi nuevo track de música electrónica ya está disponible en todas las plataformas. ¡Espero que les guste el ritmo! 🎧🎶',
+    video: 'https://www.w3schools.com/html/mov_bbb.mp4', // Ejemplo de video
+    type: 'video',
+    category: 'music',
+    likes: 120,
+    celebrations: 30,
     golazos: 10,
-    comments: [],
-    createdAt: '2024-05-08T11:00:00Z',
-  },
-  {
-    id: 'news-4',
-    userId: '4',
-    user: {
-      id: '4',
-      email: 'ana@example.com',
-      username: 'ana_striker',
-      displayName: 'Ana Rodríguez',
-      avatar: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Delantera',
-      team: 'Tigres Femenino',
-      followers: 1203,
-      following: 456,
-      posts: 112,
-      createdAt: '2024-01-05T09:15:00Z',
-    },
-    content: 'El impacto del deporte en la salud mental. ¡Mover el cuerpo es clave para una mente sana! #DeporteGeneral #SaludMental',
-    images: [
-      'https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&cs=tinysrgb&w=800',
+    comments: [
+      {
+        id: 'c1',
+        userId: '6',
+        user: {
+          id: '6',
+          username: 'sofia_art',
+          displayName: 'Sofía Arteaga',
+          avatar: 'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=400',
+          email: '', followers: 0, following: 0, posts: 0, createdAt: '',
+        },
+        content: '¡Me encanta! El beat es increíble, perfecto para concentrarse.',
+        likes: 5,
+        createdAt: '2024-05-09T15:30:00Z',
+      }
     ],
-    type: 'image',
-    category: 'general_sport',
-    likes: 250,
-    celebrations: 100,
-    golazos: 20,
-    comments: [],
-    createdAt: '2024-05-07T16:00:00Z',
+    createdAt: '2024-05-09T15:00:00Z',
   },
   {
-    id: 'news-5',
-    userId: '5',
+    id: 'hn3',
+    userId: '8',
     user: {
-      id: '5',
-      email: 'luis@example.com',
-      username: 'luis_defense',
-      displayName: 'Luis Ramírez',
-      avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Defensor Central',
-      team: 'Sporting Club',
-      bio: 'Defensor sólido y líder natural.',
-      followers: 445,
-      following: 123,
-      posts: 34,
-      createdAt: '2024-01-20T08:45:00Z',
+      id: '8',
+      email: 'elena@example.com',
+      username: 'elena_dance',
+      displayName: 'Elena Movimiento',
+      avatar: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Bailarina Urbana',
+      team: 'Street Flow Crew',
+      followers: 980,
+      following: 280,
+      posts: 60,
+      createdAt: '2024-01-10T11:00:00Z',
     },
-    content: 'Explorando las danzas folclóricas de mi región. ¡Una tradición llena de color y ritmo! #Cultura #Baile',
+    content: 'Clase de hip-hop de hoy. ¡La energía fue brutal! Siempre es un placer compartir mi pasión por el baile. 💃🕺',
     images: [
-      'https://images.pexels.com/photos/1080882/pexels-photo-1080882.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'image',
     category: 'dance',
-    likes: 110,
-    celebrations: 50,
+    likes: 180,
+    celebrations: 40,
     golazos: 8,
+    comments: [],
+    createdAt: '2024-05-08T18:00:00Z',
+  },
+  {
+    id: 'hn4',
+    userId: '9',
+    user: {
+      id: '9',
+      email: 'pedro@example.com',
+      username: 'pedro_tech',
+      displayName: 'Pedro Innova',
+      avatar: 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Desarrollador Web',
+      team: 'Code Masters',
+      followers: 1100,
+      following: 300,
+      posts: 70,
+      createdAt: '2024-01-01T08:00:00Z',
+    },
+    content: 'Artículo nuevo sobre las últimas novedades en desarrollo frontend con React y Next.js. ¡No se lo pierdan! 💻📚',
+    type: 'text',
+    category: 'education',
+    likes: 95,
+    celebrations: 20,
+    golazos: 3,
+    comments: [],
+    createdAt: '2024-05-07T09:30:00Z',
+  },
+  {
+    id: 'hn5',
+    userId: '10',
+    user: {
+      id: '10',
+      email: 'laura@example.com',
+      username: 'laura_foodie',
+      displayName: 'Laura Sabor',
+      avatar: 'https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Chef / Blogger Culinario',
+      team: 'Gourmet Explorers',
+      followers: 600,
+      following: 180,
+      posts: 35,
+      createdAt: '2024-02-15T10:00:00Z',
+    },
+    content: 'Receta de mi paella vegana especial. ¡Deliciosa y saludable! ¿Quién se anima a probarla? 🥘🌿',
+    images: [
+      'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    type: 'image',
+    category: 'other', // Categoría general para otros intereses
+    likes: 110,
+    celebrations: 25,
+    golazos: 7,
     comments: [],
     createdAt: '2024-05-06T13:00:00Z',
   },
@@ -158,8 +171,7 @@ export default function HabilNewsPage() {
   const { user } = useAuth();
   const router = useRouter();
   const [isNewPostDialogOpen, setIsNewPostDialogOpen] = useState(false);
-  const [posts, setPosts] = useState<Post[]>(mockNewsPosts);
-  const [filter, setFilter] = useState<string>('all');
+  const [posts, setPosts] = useState<Post[]>(mockHabilNewsPosts);
 
   useEffect(() => {
     if (!user) {
@@ -173,86 +185,63 @@ export default function HabilNewsPage() {
     setPosts(prevPosts => [newPost, ...prevPosts]);
   };
 
-  const filteredPosts = posts.filter(post => {
-    if (filter === 'all') return true;
-    return post.category === filter;
-  });
-
-  const categories = [
-    { key: 'all', label: 'Todas', icon: Newspaper },
-    { key: 'football', label: 'Fútbol', icon: Football },
-    { key: 'general_sport', label: 'Deporte General', icon: HeartHandshake },
-    { key: 'culture', label: 'Cultura', icon: BookOpen },
-    { key: 'music', label: 'Música', icon: Music },
-    { key: 'dance', label: 'Baile', icon: Palette },
-    { key: 'education', label: 'Educación', icon: GraduationCap },
-    { key: 'other', label: 'Otro', icon: Plus },
-  ];
-
   return (
     <div className="min-h-screen">
       <Sidebar />
       
-      <main className="lg:ml-64 pb-20 lg:pb-0">
+      <main className="pb-20 lg:ml-64 lg:pb-0">
         <div className="max-w-4xl mx-auto p-4 space-y-6">
           {/* Header */}
           <div className="glass-card p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h1 className="text-2xl font-bold text-white flex items-center space-x-2">
-                  <Newspaper className="text-neon-green" />
+                  <Newspaper className="text-neon-blue" />
                   <span>Habil News</span>
                 </h1>
-                <p className="text-gray-400">Mantente informado con las últimas noticias y tendencias</p>
+                <p className="text-gray-400">Noticias rápidas y contenido dinámico de todas las habilidades</p>
               </div>
               <CyberButton 
                 className="flex items-center space-x-2"
                 onClick={() => setIsNewPostDialogOpen(true)}
               >
                 <Plus size={18} />
-                <span>Nueva Noticia</span>
+                <span>Nueva Publicación</span>
               </CyberButton>
             </div>
 
-            {/* Filters */}
-            <div className="flex items-center space-x-2 flex-wrap">
-              <Filter className="text-gray-400 mr-2" size={16} />
-              {categories.map((cat) => (
-                <button
-                  key={cat.key}
-                  onClick={() => setFilter(cat.key)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center space-x-2 ${
-                    filter === cat.key
-                      ? 'bg-neon-green/20 text-neon-green border border-neon-green/50'
-                      : 'bg-white/10 text-gray-300 hover:bg-white/20'
-                  }`}
-                >
-                  <cat.icon size={16} />
-                  <span>{cat.label}</span>
-                </button>
-              ))}
+            {/* Quick Stats (can be adapted for Habil News if needed) */}
+            <div className="grid grid-cols-3 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-neon-green">{posts.length}</div>
+                <div className="text-sm text-gray-400">Publicaciones</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-neon-blue">
+                  {posts.filter(p => p.category === 'music').length}
+                </div>
+                <div className="text-sm text-gray-400">Música</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-400">
+                  {posts.filter(p => p.category === 'dance').length}
+                </div>
+                <div className="text-sm text-gray-400">Baile</div>
+              </div>
             </div>
           </div>
 
-          {/* News Feed */}
+          {/* Posts Feed */}
           <div className="space-y-6">
-            {filteredPosts.length === 0 ? (
-              <div className="glass-card p-8 text-center">
-                <Newspaper className="mx-auto text-gray-400 mb-4" size={48} />
-                <h3 className="text-lg font-semibold text-white mb-2">No hay noticias en esta categoría</h3>
-                <p className="text-gray-400">Intenta seleccionar otra categoría o crea una nueva noticia.</p>
-              </div>
-            ) : (
-              filteredPosts.map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))
-            )}
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
           </div>
 
           {/* Load More */}
           <div className="text-center">
             <CyberButton variant="outline" size="lg">
-              Cargar más noticias
+              Cargar más publicaciones
             </CyberButton>
           </div>
         </div>

@@ -2,43 +2,40 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import logo from '@/app/assets/logo.png'; // Importar el logo
+// import logo from '@/app/assets/logo.png'; // Eliminar esta importación
 import { cn } from '@/lib/utils';
+import { TruncatedIcosahedron } from './truncated-icosahedron';
 
 interface SplashScreenProps {
   onAnimationComplete: () => void;
 }
 
 export function SplashScreen({ onAnimationComplete }: SplashScreenProps) {
-  const [showLogo, setShowLogo] = useState(true);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setShowLogo(false);
+      setShowSplash(false);
       onAnimationComplete();
-    }, 3000); // La splash screen se mostrará durante 3 segundos
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, [onAnimationComplete]);
 
-  if (!showLogo) {
+  if (!showSplash) {
     return null;
   }
 
   return (
     <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-gradient-to-br from-cyber-dark via-cyber-gray to-cyber-light text-white">
-      <div className="flex flex-col items-center space-y-4">
-        <Image
-          src={logo}
-          alt="SOS-HABILIDOSO Logo"
-          width={250} // Tamaño grande
-          height={250} // Tamaño grande
-          className="animate-spin-360" // Aplicar la animación de giro
-          priority // Cargar la imagen con alta prioridad
-        />
-        <h1 className="text-7xl font-bold text-neon-green font-hastro animate-pulse-slow">HABILIDO-SOS</h1>
-        <p className="text-xl text-gray-300 mt-4">Cargando tu pasión por el fútbol...</p>
-      </div>
+      <TruncatedIcosahedron 
+        logoSrc="/logo.png" // Usar la ruta pública
+        logoAlt="SOS-HABILIDOSO Logo" 
+        logoWidth={250} 
+        logoHeight={250} 
+      />
+      <h1 className="text-7xl font-bold text-neon-green font-hastro absolute bottom-1/4 animate-pulse-slow">HABILIDO-SOS</h1>
+      <p className="text-xl text-gray-300 absolute bottom-[calc(1/4*100vh-4rem)]">Cargando tu pasión por el fútbol...</p>
     </div>
   );
 }

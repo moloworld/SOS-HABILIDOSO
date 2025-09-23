@@ -36,7 +36,7 @@ const mockPosts: Post[] = [
       'https://images.pexels.com/photos/1618269/pexels-photo-1618269.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'image',
-    category: 'football', // Añadido
+    category: 'football',
     likes: 156,
     celebrations: 89,
     golazos: 23,
@@ -80,7 +80,7 @@ const mockPosts: Post[] = [
     },
     content: 'Análisis táctico del último partido. Es increíble cómo una buena comunicación puede cambiar completamente el resultado de un juego.',
     type: 'text',
-    category: 'football', // Añadido
+    category: 'football',
     likes: 89,
     celebrations: 45,
     golazos: 67,
@@ -108,7 +108,7 @@ const mockPosts: Post[] = [
       'https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'highlight',
-    category: 'football', // Añadido
+    category: 'football',
     likes: 334,
     celebrations: 198,
     golazos: 156,
@@ -136,31 +136,31 @@ const mockPosts: Post[] = [
   },
   {
     id: '4',
-    userId: '1',
+    userId: '5',
     user: {
-      id: '1',
-      email: 'user@example.com',
-      username: 'usuario_habilidoso',
-      displayName: 'Usuario Habilidoso',
-      avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
-      position: 'Bailarín',
-      team: 'Ritmo Urbano Crew',
-      followers: 1250,
-      following: 340,
-      posts: 89,
-      createdAt: '2024-01-01T08:00:00Z',
+      id: '5',
+      email: 'luis@example.com',
+      username: 'luis_defense',
+      displayName: 'Luis Ramírez',
+      avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Defensor Central',
+      team: 'Sporting Club',
+      followers: 445,
+      following: 123,
+      posts: 34,
+      createdAt: '2024-01-20T08:45:00Z',
     },
-    content: '¡Clase de baile urbano increíble hoy! La energía del grupo es contagiosa. ¿Quién más ama el hip-hop?',
+    content: 'Gran victoria defensiva hoy. ¡Mantuvimos la portería a cero! Orgulloso del equipo.',
     images: [
-      'https://images.pexels.com/photos/1080882/pexels-photo-1080882.jpeg?auto=compress&cs=tinysrgb&w=800'
+      'https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
     type: 'image',
-    category: 'dance', // Nueva categoría
-    likes: 98,
-    celebrations: 50,
-    golazos: 10,
+    category: 'football',
+    likes: 75,
+    celebrations: 30,
+    golazos: 5,
     comments: [],
-    createdAt: '2024-05-01T18:00:00Z',
+    createdAt: '2024-01-20T18:00:00Z',
   },
   {
     id: '5',
@@ -178,14 +178,43 @@ const mockPosts: Post[] = [
       posts: 56,
       createdAt: '2024-01-15T10:30:00Z',
     },
-    content: 'Leyendo un libro fascinante sobre la historia del arte renacentista. ¡Tanta belleza e innovación en una sola época!',
-    type: 'text',
-    category: 'culture', // Nueva categoría
-    likes: 75,
-    celebrations: 30,
-    golazos: 5,
+    content: 'Probando nuevos regates en el entrenamiento. ¡La práctica hace al maestro! ⚽✨',
+    video: 'https://www.w3schools.com/html/mov_bbb.mp4', // Ejemplo de video
+    type: 'video',
+    category: 'football',
+    likes: 120,
+    celebrations: 60,
+    golazos: 10,
     comments: [],
-    createdAt: '2024-04-29T12:00:00Z',
+    createdAt: '2024-01-18T12:00:00Z',
+  },
+  {
+    id: '6',
+    userId: '4',
+    user: {
+      id: '4',
+      email: 'ana@example.com',
+      username: 'ana_striker',
+      displayName: 'Ana Rodríguez',
+      avatar: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400',
+      position: 'Delantera',
+      team: 'Tigres Femenino',
+      followers: 1203,
+      following: 456,
+      posts: 112,
+      createdAt: '2024-01-05T09:15:00Z',
+    },
+    content: 'Un día de relax antes del gran partido. ¡Recargando energías! ☀️',
+    images: [
+      'https://images.pexels.com/photos/1618269/pexels-photo-1618269.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    type: 'image',
+    category: 'football', // Cambiado a football para el feed principal
+    likes: 90,
+    celebrations: 20,
+    golazos: 2,
+    comments: [],
+    createdAt: '2024-01-22T10:00:00Z',
   },
 ];
 
@@ -211,7 +240,7 @@ export default function FeedPage() {
     <div className="min-h-screen">
       <Sidebar />
       
-      <main className="lg:ml-64 pb-20 lg:pb-0">
+      <main className="pb-20 lg:ml-64 lg:pb-0">
         <div className="max-w-4xl mx-auto p-4 space-y-6">
           {/* Header */}
           <div className="glass-card p-6">

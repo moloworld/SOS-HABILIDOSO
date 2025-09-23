@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal, Football, Music, BookOpen, Palette, GraduationCap, HeartHandshake, Plus } from 'lucide-react'; // Asegurarse de que Plus esté importado
+import { Heart, MessageCircle, Share, Trophy, Zap, MoreHorizontal } from 'lucide-react';
 import { Post } from '@/types/user';
 import { ReactionButton } from './reaction-button';
 import { CyberButton } from './cyber-button';
 import { SharePostDialog } from './share-post-dialog';
 import { PostDetailDialog } from './post-detail-dialog';
-import { UserProfileDialog } from './user-profile-dialog';
+import { UserProfileDialog } from './user-profile-dialog'; // Importar el nuevo componente
 
 interface PostCardProps {
   post: Post;
@@ -24,8 +24,8 @@ export function PostCard({ post }: PostCardProps) {
   const [userReaction, setUserReaction] = useState<string | null>(null);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
   const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
-  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false);
-  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null);
+  const [isUserProfileDialogOpen, setIsUserProfileDialogOpen] = useState(false); // Nuevo estado
+  const [selectedUserForProfile, setSelectedUserForProfile] = useState<Post['user'] | null>(null); // Nuevo estado
 
   const handleReaction = (type: 'like' | 'celebration' | 'golazo') => {
     if (userReaction === type) {
@@ -87,32 +87,6 @@ export function PostCard({ post }: PostCardProps) {
     return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
   };
 
-  const getCategoryIcon = (category: Post['category']) => {
-    switch (category) {
-      case 'football': return <Football size={12} className="text-neon-green" />;
-      case 'general_sport': return <HeartHandshake size={12} className="text-blue-400" />;
-      case 'culture': return <BookOpen size={12} className="text-purple-400" />;
-      case 'music': return <Music size={12} className="text-pink-400" />;
-      case 'dance': return <Palette size={12} className="text-yellow-400" />;
-      case 'education': return <GraduationCap size={12} className="text-orange-400" />;
-      case 'other': return <Plus size={12} className="text-gray-400" />; // Manejo explícito para 'other'
-      default: return null;
-    }
-  };
-
-  const getCategoryLabel = (category: Post['category']) => {
-    switch (category) {
-      case 'football': return 'Fútbol';
-      case 'general_sport': return 'Deporte General';
-      case 'culture': return 'Cultura';
-      case 'music': return 'Música';
-      case 'dance': return 'Baile';
-      case 'education': return 'Educación';
-      case 'other': return 'Otro';
-      default: return '';
-    }
-  };
-
   return (
     <>
       <div 
@@ -139,12 +113,6 @@ export function PostCard({ post }: PostCardProps) {
                     <div className="flex items-center space-x-1 bg-yellow-500/20 px-2 py-1 rounded-full">
                       <Trophy className="text-yellow-400" size={12} />
                       <span className="text-yellow-400 text-xs font-medium">HIGHLIGHT</span>
-                    </div>
-                  )}
-                  {post.category && (
-                    <div className="flex items-center space-x-1 bg-white/10 px-2 py-1 rounded-full text-xs text-gray-300">
-                      {getCategoryIcon(post.category)}
-                      <span>{getCategoryLabel(post.category)}</span>
                     </div>
                   )}
                 </div>
@@ -258,7 +226,7 @@ export function PostCard({ post }: PostCardProps) {
           <div className="flex items-center space-x-2">
             <button
               onClick={(e) => { e.stopPropagation(); setShowComments(!showComments); }}
-              className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+              className="flex items-center space-x-2 px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300" // Reducido px-3 py-2 a px-2 py-1
             >
               <MessageCircle size={18} />
               <span className="text-sm">{post.comments.length}</span>
@@ -266,7 +234,7 @@ export function PostCard({ post }: PostCardProps) {
             
             <button 
               onClick={handleShare}
-              className="flex items-center space-x-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+              className="flex items-center space-x-2 px-2 py-1 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300" // Reducido px-3 py-2 a px-2 py-1
             >
               <Share size={18} />
               <span className="text-sm">Compartir</span>

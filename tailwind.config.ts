@@ -20,11 +20,7 @@ const config: Config = {
           blue: '#0088ff',
           purple: '#8800ff',
         },
-        cyber: {
-          dark: '#0a0a0f',
-          gray: '#1a1a2e',
-          light: '#16213e',
-        },
+        // Eliminados los colores 'cyber' ya que ahora se manejan con variables CSS para el gradiente de fondo.
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

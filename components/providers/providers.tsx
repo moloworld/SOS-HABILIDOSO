@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User } from '@/types/user';
 import { toast } from 'sonner'; // Importar toast para notificaciones
+import { ThemeProvider } from 'next-themes'; // Import ThemeProvider
 
 interface AuthContextType {
   user: User | null;
@@ -142,8 +143,10 @@ export function Providers({ children }: ProvidersProps) {
   };
 
   return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
+    <ThemeProvider attribute="class" defaultTheme="cyber-green" themes={['cyber-green', 'ocean-blue', 'fire-red']}>
+      <AuthContext.Provider value={value}>
+        {children}
+      </AuthContext.Provider>
+    </ThemeProvider>
   );
 }

@@ -24,7 +24,7 @@ export interface Post {
   images?: string[];
   video?: string;
   type: 'text' | 'image' | 'video' | 'highlight';
-  category: 'football' | 'general_sport' | 'culture' | 'music' | 'dance' | 'education' | 'other'; // Nuevo campo para la categoría de la publicación
+  category?: 'football' | 'general_sport' | 'culture' | 'music' | 'dance' | 'education' | 'other'; // Nuevo campo para la categoría de la publicación
   likes: number;
   celebrations: number;
   golazos: number;
@@ -50,4 +50,24 @@ export interface Notification {
   message: string;
   read: boolean;
   createdAt: string;
+}
+
+export interface Message {
+  id: string;
+  senderId: string;
+  content: string;
+  timestamp: string;
+  type: 'text' | 'image' | 'video' | 'emoji';
+  imageUrl?: string;
+  videoUrl?: string;
+  emoji?: string;
+}
+
+export interface ChatPreview {
+  id: string;
+  otherUser: User;
+  lastMessage: string;
+  timestamp: string;
+  unreadCount: number;
+  messages: Message[]; // Añadido para el historial de mensajes
 }

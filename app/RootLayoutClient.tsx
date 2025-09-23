@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Providers } from '@/components/providers/providers';
 import { SplashScreen } from '@/components/ui/splash-screen';
 import { Poppins } from 'next/font/google'; // Importar Poppins aquí
+import { FloatingChatButton } from '@/components/ui/floating-chat-button'; // Importar el botón flotante
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -27,8 +28,9 @@ export function RootLayoutClient({ children }: RootLayoutClientProps) {
         <SplashScreen onAnimationComplete={handleSplashComplete} />
       ) : (
         <Providers>
-          <div className="min-h-screen bg-gradient-to-br from-cyber-dark via-cyber-gray to-cyber-light">
+          <div className="min-h-screen"> 
             {children}
+            <FloatingChatButton /> {/* Renderizar el botón flotante aquí */}
           </div>
         </Providers>
       )}

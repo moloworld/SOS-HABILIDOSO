@@ -11,19 +11,21 @@ import {
   Users,
   Settings,
   LogOut,
-  Newspaper // Importar el icono de Newspaper
+  Newspaper,
+  MessageSquare // Importar el nuevo icono
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/providers';
 import { cn } from '@/lib/utils';
 
 const navigation = [
   { name: 'Inicio', href: '/feed', icon: Home },
-  { name: 'Habil News', href: '/habil-news', icon: Newspaper }, // Nueva entrada de navegación
   { name: 'Perfil', href: '/profile', icon: User },
   { name: 'Buscar', href: '/search', icon: Search },
   { name: 'Notificaciones', href: '/notifications', icon: Bell },
   { name: 'Galería', href: '/gallery', icon: ImageIcon },
   { name: 'Amigos', href: '/friends', icon: Users },
+  { name: 'Habil News', href: '/habil-news', icon: Newspaper },
+  { name: 'Mensajes', href: '/messages', icon: MessageSquare }, // Nuevo botón
   { name: 'Configuración', href: '/settings', icon: Settings },
 ];
 
@@ -34,7 +36,7 @@ export function Sidebar() {
   if (!user) return null;
 
   return (
-    <div className="fixed left-0 top-0 h-screen w-64 glass-card border-r border-neon-green/20 p-6 z-40">
+    <div className="fixed left-0 top-0 h-screen w-64 glass-card border-r border-neon-green/20 p-6 z-40 hidden lg:block">
       <div className="flex flex-col h-full">
         {/* Logo */}
         <div className="mb-8">

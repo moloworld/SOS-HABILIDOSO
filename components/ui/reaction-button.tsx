@@ -26,7 +26,7 @@ export function ReactionButton({
     <button
       onClick={onClick}
       className={cn(
-        'flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-300 group',
+        'flex items-center space-x-2 px-2 py-1 rounded-lg transition-all duration-300 group', // Reducido px-3 py-2 a px-2 py-1
         active 
           ? `${color} bg-white/10 scale-105` 
           : `text-gray-400 hover:text-white hover:bg-white/10 ${hoverColor}`

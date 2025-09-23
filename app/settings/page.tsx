@@ -20,6 +20,8 @@ import {
   Eye,
   EyeOff
 } from 'lucide-react';
+import { useTheme } from 'next-themes'; // Import useTheme
+import { cn } from '@/lib/utils'; // Import cn for conditional classNames
 
 export default function SettingsPage() {
   const { user, updateProfile, logout } = useAuth();
@@ -50,6 +52,8 @@ export default function SettingsPage() {
     showStats: true,
     allowMessages: 'friends',
   });
+
+  const { theme, setTheme } = useTheme(); // Use the theme hook
 
   useEffect(() => {
     if (!user) {
@@ -99,7 +103,7 @@ export default function SettingsPage() {
     <div className="min-h-screen">
       <Sidebar />
       
-      <main className="lg:ml-64 pb-20 lg:pb-0">
+      <main className="pb-20 lg:ml-64 lg:pb-0">
         <div className="max-w-6xl mx-auto p-4 space-y-6">
           {/* Header */}
           <div className="glass-card p-6">
@@ -448,27 +452,51 @@ export default function SettingsPage() {
                     <div className="p-4 bg-white/5 rounded-xl">
                       <h3 className="text-white font-medium mb-4">Tema de colores</h3>
                       <div className="grid grid-cols-3 gap-4">
-                        <div className="p-4 bg-gradient-to-br from-neon-green/20 to-neon-blue/20 rounded-xl border-2 border-neon-green/50 cursor-pointer">
+                        <div 
+                          className={cn(
+                            "p-4 rounded-xl border-2 cursor-pointer transition-all duration-300",
+                            theme === 'cyber-green' 
+                              ? "border-neon-green/50 bg-gradient-to-br from-neon-green/20 to-neon-blue/20" 
+                              : "border-transparent hover:border-neon-green/30 hover:bg-gradient-to-br hover:from-neon-green/10 hover:to-neon-blue/10"
+                          )}
+                          onClick={() => setTheme('cyber-green')}
+                        >
                           <div className="text-center">
                             <div className="w-8 h-8 bg-neon-green rounded-full mx-auto mb-2"></div>
                             <p className="text-white text-sm font-medium">Cyber Verde</p>
-                            <p className="text-gray-400 text-xs">Actual</p>
+                            {theme === 'cyber-green' && <p className="text-neon-green text-xs">Actual</p>}
                           </div>
                         </div>
                         
-                        <div className="p-4 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl border-2 border-transparent hover:border-blue-500/50 cursor-pointer transition-colors">
+                        <div 
+                          className={cn(
+                            "p-4 rounded-xl border-2 cursor-pointer transition-all duration-300",
+                            theme === 'ocean-blue' 
+                              ? "border-neon-blue/50 bg-gradient-to-br from-blue-500/20 to-purple-500/20" 
+                              : "border-transparent hover:border-neon-blue/30 hover:bg-gradient-to-br hover:from-blue-500/10 hover:to-purple-500/10"
+                          )}
+                          onClick={() => setTheme('ocean-blue')}
+                        >
                           <div className="text-center">
-                            <div className="w-8 h-8 bg-blue-500 rounded-full mx-auto mb-2"></div>
+                            <div className="w-8 h-8 bg-neon-blue rounded-full mx-auto mb-2"></div>
                             <p className="text-white text-sm font-medium">Azul Océano</p>
-                            <p className="text-gray-400 text-xs">Próximamente</p>
+                            {theme === 'ocean-blue' && <p className="text-neon-blue text-xs">Actual</p>}
                           </div>
                         </div>
                         
-                        <div className="p-4 bg-gradient-to-br from-red-500/20 to-orange-500/20 rounded-xl border-2 border-transparent hover:border-red-500/50 cursor-pointer transition-colors">
+                        <div 
+                          className={cn(
+                            "p-4 rounded-xl border-2 cursor-pointer transition-all duration-300",
+                            theme === 'fire-red' 
+                              ? "border-red-500/50 bg-gradient-to-br from-red-500/20 to-orange-500/20" 
+                              : "border-transparent hover:border-red-500/30 hover:bg-gradient-to-br hover:from-red-500/10 hover:to-orange-500/10"
+                          )}
+                          onClick={() => setTheme('fire-red')}
+                        >
                           <div className="text-center">
                             <div className="w-8 h-8 bg-red-500 rounded-full mx-auto mb-2"></div>
                             <p className="text-white text-sm font-medium">Rojo Fuego</p>
-                            <p className="text-gray-400 text-xs">Próximamente</p>
+                            {theme === 'fire-red' && <p className="text-red-500 text-xs">Actual</p>}
                           </div>
                         </div>
                       </div>

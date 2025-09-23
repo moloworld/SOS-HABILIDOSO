@@ -88,7 +88,7 @@ export function UserProfileDialog({ isOpen, onClose, profileUser }: UserProfileD
         );
       case 'friends':
         return (
-          <div className="flex space-x-2">
+          <div className="flex flex-wrap gap-2"> {/* Modificado: flex-wrap gap-2 */}
             <CyberButton variant="outline">
               <MessageCircle size={16} className="mr-2" />
               <span>Mensaje</span>
@@ -138,7 +138,7 @@ export function UserProfileDialog({ isOpen, onClose, profileUser }: UserProfileD
               )}
             </div>
 
-            <div className="flex justify-center mt-6 space-x-4">
+            <div className="flex flex-wrap justify-center mt-6 gap-2"> {/* Modificado: flex-wrap justify-center gap-2 */}
               {getFriendButton()}
               <CyberButton variant="outline" onClick={handleViewFullProfile}>
                 <UserIcon size={16} className="mr-2" />
